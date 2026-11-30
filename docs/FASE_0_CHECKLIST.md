@@ -9,7 +9,7 @@
 | 1 | Estructura local del repo (`docs/`, `database/`, `web/`, `aws-lambdas/`) | ✅ Hecho |
 | 2 | `git init` + `.gitignore` + `.env.example` + `README.md` | ✅ Hecho |
 | 3 | Repositorio remoto en GitHub (y primer `git push`) | ✅ Hecho: <https://github.com/qitsikasa/udonge-in-currencies-saves> |
-| 4 | Proyecto gratuito en **Supabase** y guardar llaves | ⬜ Pendiente (requiere cuenta) |
+| 4 | Proyecto gratuito en **Supabase** y guardar llaves | ✅ Hecho: Proyecto-tetobot (`hyeziwpioopnvtfeuqcj`) |
 | 5 | Aplicación en **Discord Developer Portal** y guardar credenciales | ⬜ Pendiente (requiere cuenta) |
 | 6 | Acceso verificado a **Cloudflare Pages** | ⬜ Pendiente (requiere cuenta) |
 | 7 | Acceso verificado a **AWS Academy Learner Lab** | ⬜ Pendiente (requiere cuenta) |
@@ -26,7 +26,12 @@ Creado con `gh` (cuenta `qitsikasa`), público y con el commit inicial subido:
 
 > Recomendación: repositorio **público** para que el vínculo sirva también como portafolio. El contenido sensible vive en `secrets.txt` / `.env.local`, ambos ignorados por git.
 
-## 4. Supabase
+## 4. Supabase ✅
+
+Proyecto asignado: **Proyecto-tetobot** (`hyeziwpioopnvtfeuqcj`). Se trabajó por MCP y las llaves públicas quedaron en `secrets.txt` / `.env.local`. La `service_role` key se copiará manualmente del dashboard cuando se necesite en AWS Lambda.
+
+<details>
+<summary>Pasos originales (por si se crea otro proyecto)</summary>
 
 1. Entrar a <https://database.new> e iniciar sesión.
 2. Crear proyecto (plan Free), región cercana y contraseña de BD guardada en `secrets.txt`.
@@ -36,6 +41,8 @@ Creado con `gh` (cuenta `qitsikasa`), público y con el commit inicial subido:
    - `SUPABASE_SERVICE_ROLE_KEY` (service_role → **solo** backend/Lambda)
 4. En **Project Settings → Database → Connection string** guardar la URI (opcional, para psql local).
 5. Rellenar `.env.local` con esos valores y verificar que `git status` no lo muestre.
+
+</details>
 
 ## 5. Discord Developer Portal
 
@@ -68,9 +75,9 @@ La Fase 0 se considera completa cuando:
 
 - [x] Existe la estructura de carpetas y el repo local con `.gitignore`.
 - [x] El repo remoto existe y el primer commit está subido.
-- [ ] `.env.local` / `secrets.txt` contienen las llaves reales y **no** están versionados.
-- [ ] Los 4 accesos (Supabase, Discord, Cloudflare, AWS Lab) están verificados.
+- [x] `.env.local` / `secrets.txt` contienen la URL y llaves públicas de Supabase y **no** están versionados (la `service_role` sigue pendiente).
+- [ ] Los 4 accesos (Supabase ✅, Discord ⬜, Cloudflare ⬜, AWS Lab ⬜) están verificados.
 
-> La Fase 0 queda incompleta únicamente en lo que requiere tus credenciales personales; el código y la estructura ya están listos para continuar con la Fase 1.
+> La Fase 0 queda incompleta únicamente en Discord, Cloudflare y AWS Lab. La Fase 1 ya está desplegada y verificada en Supabase.
 
 Después se pasa a la **Fase 1** con el Prompt Agente 1 (DBA) para generar los 4 scripts SQL.

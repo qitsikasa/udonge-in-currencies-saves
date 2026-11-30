@@ -18,6 +18,17 @@ PostgreSQL 15+ / Supabase. Archivos previstos:
 
 `ENTREGA_FINAL_EXAMEN.sql` es el consolidado de los tres primeros (entregable 3 de la asignatura). El seed se carga aparte para no ensuciar el archivo de entrega.
 
+## Despliegue remoto (Supabase / Proyecto-tetobot)
+
+Aplicado vía MCP en `https://hyeziwpioopnvtfeuqcj.supabase.co` con 4 migraciones:
+
+1. `fase1_schema_8_tablas` → 01
+2. `fase1_transaccion_financiera` → 02
+3. `fase1_vistas_reportes` → 03
+4. `fase1_seguridad_rls` → 05 (RLS y `security_invoker`)
+
+El seed (04) se ejecutó como SQL posterior. Resultado: 8 tablas nuevas + la preexistente `contador_remilia` (intacta, con sus 2 policies y su fila), 3 vistas y la RPC operativa. Los advisories en nivel ERROR se eliminaron; quedan solo WARN esperados por el acceso público de demo con anon key.
+
 ## Validación real (PostgreSQL 15 local)
 
 Los 4 scripts se ejecutaron de principio a fin sin errores en una instancia PostgreSQL temporal con los roles `anon`/`authenticated` de Supabase. Resultados comprobados:

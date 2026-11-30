@@ -17,8 +17,8 @@ Proyecto final de la asignatura **AS – Proyecto Examen**: sistema relacional o
 
 | Fase | Estado | Entregable principal |
 |---|---|---|
-| **0 — Preparación del entorno** | ✅ Repo local y remoto listos · credenciales en manos del usuario | Este repo + `docs/FASE_0_CHECKLIST.md` |
-| 1 — Núcleo de BD | 🟢 Generado y validado en PostgreSQL local · pendiente ejecutar en Supabase | `database/*.sql` |
+| **0 — Preparación del entorno** | ✅ Repo y Supabase listos · Discord/Cloudflare/AWS pendientes | Este repo + `docs/FASE_0_CHECKLIST.md` |
+| 1 — Núcleo de BD | ✅ Desplegado y verificado en **Proyecto-tetobot** (Supabase) | `database/*.sql` |
 | 2 — Frontend + UX | ⬜ Pendiente | `web/` |
 | 3 — QA y entregables académicos | ⬜ Pendiente | `docs/informe-final.pdf` |
 | 4 — Lambdas y Bot de Discord | ⬜ Pendiente | `aws-lambdas/` |
@@ -38,6 +38,13 @@ El detalle de lo que falta en la Fase 0 está en [`docs/FASE_0_CHECKLIST.md`](do
 ├── .gitignore               # secretos, dependencias y artefactos
 └── README.md
 ```
+
+## Supabase (Proyecto-tetobot)
+
+- URL: `https://hyeziwpioopnvtfeuqcj.supabase.co` (ref `hyeziwpioopnvtfeuqcj`).
+- Ya aplicadas las migraciones de Fase 1 (esquema, RPC, vistas, seed y endurecimiento RLS).
+- La anon/publishable key y la URL están en `secrets.txt` y `.env.local` (ignorados por git). La `service_role` key se copia manualmente del dashboard para la Fase 4.
+- La tabla preexistente `public.contador_remilia` se dejó intacta: sus 2 policies y su fila se conservaron.
 
 ## Puesta en marcha
 
