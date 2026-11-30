@@ -14,11 +14,11 @@
 -- 8 tablas normalizadas: PK, FK, CHECK, índices y permisos de demostración.
 -- ============================================================================
 
--- Nota: los permisos amplios a `anon` son exclusivos del entorno académico de
+-- Nota: los permisos a `anon` son exclusivos del entorno académico de
 -- demostración (la app web usa solo la anon key). En producción se sustituyen
 -- por RLS (Row Level Security) con políticas por usuario/grupo.
-
-GRANT USAGE ON SCHEMA public TO anon, authenticated;
+-- IMPORTANTE: los GRANT se hacen EXPLÍCITAMENTE sobre las 8 tablas nuevas;
+-- nunca sobre ALL TABLES, para no modificar tablas preexistentes del proyecto.
 
 -- ----------------------------------------------------------------------------
 -- 1. usuarios
@@ -178,10 +178,16 @@ CREATE INDEX IF NOT EXISTS idx_notas_evento             ON public.recordatorios_
 CREATE INDEX IF NOT EXISTS idx_notas_usuario            ON public.recordatorios_y_notas (id_usuario);
 
 -- ----------------------------------------------------------------------------
--- PERMISOS DE DEMOSTRACIÓN (entorno académico; sustituir por RLS en producción)
+-- PERMISOS DE DEMOSTRACIÓN (explícitos: NO tocan otras tablas del proyecto)
 -- ----------------------------------------------------------------------------
-GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO anon, authenticated;
-GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.usuarios                  TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.grupos_ahorro             TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.miembros_grupo            TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.cuentas_ahorro            TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.categorias_financieras    TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.eventos_y_metas           TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.movimientos_dinero        TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.recordatorios_y_notas     TO anon, authenticated;
 
 -- EXTENSION_HOOK (Fase 1): nuevas tablas/columnas de mejoras deben añadirse al
 -- final de este archivo, sin modificar las 8 tablas base ya probadas.
