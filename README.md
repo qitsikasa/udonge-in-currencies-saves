@@ -17,8 +17,8 @@ Proyecto final de la asignatura **AS – Proyecto Examen**: sistema relacional o
 
 | Fase | Estado | Entregable principal |
 |---|---|---|
-| **0 — Preparación del entorno** | 🟡 Estructura local lista · credenciales pendientes | Este repo + `docs/FASE_0_CHECKLIST.md` |
-| 1 — Núcleo de BD | ⬜ Pendiente | `database/*.sql` |
+| **0 — Preparación del entorno** | ✅ Repo local y remoto listos · credenciales en manos del usuario | Este repo + `docs/FASE_0_CHECKLIST.md` |
+| 1 — Núcleo de BD | 🟢 Generado y validado en PostgreSQL local · pendiente ejecutar en Supabase | `database/*.sql` |
 | 2 — Frontend + UX | ⬜ Pendiente | `web/` |
 | 3 — QA y entregables académicos | ⬜ Pendiente | `docs/informe-final.pdf` |
 | 4 — Lambdas y Bot de Discord | ⬜ Pendiente | `aws-lambdas/` |

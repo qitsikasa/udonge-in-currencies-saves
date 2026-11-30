@@ -8,7 +8,7 @@
 |---|---|---|
 | 1 | Estructura local del repo (`docs/`, `database/`, `web/`, `aws-lambdas/`) | ✅ Hecho |
 | 2 | `git init` + `.gitignore` + `.env.example` + `README.md` | ✅ Hecho |
-| 3 | Repositorio remoto en GitHub (y primer `git push`) | ⬜ Pendiente de confirmación |
+| 3 | Repositorio remoto en GitHub (y primer `git push`) | ✅ Hecho: <https://github.com/qitsikasa/udonge-in-currencies-saves> |
 | 4 | Proyecto gratuito en **Supabase** y guardar llaves | ⬜ Pendiente (requiere cuenta) |
 | 5 | Aplicación en **Discord Developer Portal** y guardar credenciales | ⬜ Pendiente (requiere cuenta) |
 | 6 | Acceso verificado a **Cloudflare Pages** | ⬜ Pendiente (requiere cuenta) |
@@ -16,15 +16,13 @@
 
 ---
 
-## 3. Repositorio GitHub
+## 3. Repositorio GitHub ✅
 
-Ya existe autenticación con `gh` (cuenta `qitsikasa`). Pendiente de decisión: nombre y visibilidad del repo. Una vez decidido:
+Creado con `gh` (cuenta `qitsikasa`), público y con el commit inicial subido:
 
-```bash
-gh repo create udonge-in-currencies-saves --public --source=. --remote=origin --push
-```
+**<https://github.com/qitsikasa/udonge-in-currencies-saves>**
 
-> Nombre del proyecto: **Udonge in currencies saves** (nombre del sistema/atmósfera: *Cofre Frontera*).
+> Nombre del proyecto: **Udonge in currencies saves** (nombre del sistema/atmósfera: *Cofre Frontera*). Para renombrarlo más tarde: `gh repo rename NUEVO_NOMBRE`.
 
 > Recomendación: repositorio **público** para que el vínculo sirva también como portafolio. El contenido sensible vive en `secrets.txt` / `.env.local`, ambos ignorados por git.
 
@@ -69,8 +67,10 @@ gh repo create udonge-in-currencies-saves --public --source=. --remote=origin --
 La Fase 0 se considera completa cuando:
 
 - [x] Existe la estructura de carpetas y el repo local con `.gitignore`.
-- [ ] El repo remoto existe y el primer commit está subido.
+- [x] El repo remoto existe y el primer commit está subido.
 - [ ] `.env.local` / `secrets.txt` contienen las llaves reales y **no** están versionados.
 - [ ] Los 4 accesos (Supabase, Discord, Cloudflare, AWS Lab) están verificados.
+
+> La Fase 0 queda incompleta únicamente en lo que requiere tus credenciales personales; el código y la estructura ya están listos para continuar con la Fase 1.
 
 Después se pasa a la **Fase 1** con el Prompt Agente 1 (DBA) para generar los 4 scripts SQL.

@@ -10,6 +10,25 @@ PostgreSQL 15+ / Supabase. Archivos previstos:
 | `04_seed_datos_prueba.sql` | 2 usuarios, 1 grupo, 3 cuentas, categorías, 2 eventos y movimientos iniciales |
 | `ENTREGA_FINAL_EXAMEN.sql` | Consolidado limpio de 01 + 02 + 03 (entregable 3 de la asignatura) |
 
+## Orden de ejecución en el SQL Editor de Supabase
+
+```text
+01_schema_8_tablas.sql → 02_transaccion_financiera.sql → 03_vistas_reportes.sql → 04_seed_datos_prueba.sql
+```
+
+`ENTREGA_FINAL_EXAMEN.sql` es el consolidado de los tres primeros (entregable 3 de la asignatura). El seed se carga aparte para no ensuciar el archivo de entrega.
+
+## Validación real (PostgreSQL 15 local)
+
+Los 4 scripts se ejecutaron de principio a fin sin errores en una instancia PostgreSQL temporal con los roles `anon`/`authenticated` de Supabase. Resultados comprobados:
+
+- **8 tablas base y 3 vistas** creadas.
+- Saldos tras el seed: `C1=225`, `C2=150`, `C3=300`; metas `300/500` y `50/1500`.
+- Reporte consolidado: `Udonge=525`, `Aether=450` (sin duplicar la cuenta compartida).
+- **ROLLBACK:** un retiro de `99999` lanzó `Saldo insuficiente para realizar el retiro` y no cambió saldos ni movimientos.
+- **COMMIT:** un aporte de `10` incrementó el saldo y creó su movimiento.
+- `EXPLAIN ANALYZE`: las 3 vistas respondieron en < 1 ms con datos de prueba.
+
 ## Tablas obligatorias
 
 `usuarios`, `grupos_ahorro`, `miembros_grupo`, `cuentas_ahorro`, `categorias_financieras`, `eventos_y_metas`, **`movimientos_dinero`** (tabla financiera principal), `recordatorios_y_notas`.
