@@ -1,6 +1,6 @@
-# 🏦 Cofre Frontera — Santuario de Ahorros Personales, Compartidos y Eventos
+# 💰 Udonge in currencies saves — Centro de Ahorros Personales, Compartidos y Eventos
 
-Proyecto final de la asignatura **AS – Proyecto Examen**: sistema relacional original con interfaces gráficas, gestión financiera y transacciones atómicas.
+Proyecto final de la asignatura **AS – Proyecto Examen**: sistema relacional original con interfaces gráficas, gestión financiera y transacciones atómicas. El sistema se presenta bajo la atmósfera **Cofre Frontera** (Modo Frontera: Teyvat–Gensokyo), con modo Minimalista como alternativa.
 
 > Modelo propio: **no** reutiliza el caso de práctica (`equipos_medicos`, `pacientes`, `citas`). El dominio es un centro de ahorros para pareja/grupo con cofres personales, cofres compartidos, eventos/metas y movimientos de dinero.
 

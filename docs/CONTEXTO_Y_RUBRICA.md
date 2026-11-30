@@ -5,12 +5,13 @@ Resumen del enunciado `AS - Proyecto Examen 1.pdf` y del `plan_maestro…md`, pa
 ## Requisitos obligatorios
 
 1. **Originalidad:** caso de uso propio; prohibido reutilizar `equipos_medicos`, `pacientes`, `citas`. Dominio elegido: **centro de ahorros personales, compartidos y eventos** ("Cofre Frontera").
-2. **Mínimo 8 tablas** relacionadas con PK, FK y restricciones de integridad.
-3. **Tabla financiera obligatoria:** `movimientos_dinero` (importes, conceptos, fechas y estado de pago).
-4. **Transacciones reales** sobre esa tabla y su tabla operativa vinculada: `BEGIN`/`COMMIT`/`ROLLBACK` vía función RPC en PostgreSQL/Supabase; revertir ante montos inválidos o saldo insuficiente.
-5. **Una interfaz gráfica funcional por tabla** conectada a la BD.
-6. **Menú/Header unificado** para saltar entre registros, vista financiera y reportes.
-7. **Exactamente 3 vistas de reportes** con `JOIN` y agrupaciones.
+2. **Nombre del proyecto:** *Udonge in currencies saves*; sistema presentado como *Cofre Frontera*.
+3. **Mínimo 8 tablas** relacionadas con PK, FK y restricciones de integridad.
+4. **Tabla financiera obligatoria:** `movimientos_dinero` (importes, conceptos, fechas y estado de pago).
+5. **Transacciones reales** sobre esa tabla y su tabla operativa vinculada: `BEGIN`/`COMMIT`/`ROLLBACK` vía función RPC en PostgreSQL/Supabase; revertir ante montos inválidos o saldo insuficiente.
+6. **Una interfaz gráfica funcional por tabla** conectada a la BD.
+7. **Menú/Header unificado** para saltar entre registros, vista financiera y reportes.
+8. **Exactamente 3 vistas de reportes** con `JOIN` y agrupaciones.
 
 ## Entregables en MS Teams
 

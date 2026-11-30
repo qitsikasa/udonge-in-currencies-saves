@@ -21,8 +21,10 @@
 Ya existe autenticación con `gh` (cuenta `qitsikasa`). Pendiente de decisión: nombre y visibilidad del repo. Una vez decidido:
 
 ```bash
-gh repo create cofre-frontera --public --source=. --remote=origin --push
+gh repo create udonge-in-currencies-saves --public --source=. --remote=origin --push
 ```
+
+> Nombre del proyecto: **Udonge in currencies saves** (nombre del sistema/atmósfera: *Cofre Frontera*).
 
 > Recomendación: repositorio **público** para que el vínculo sirva también como portafolio. El contenido sensible vive en `secrets.txt` / `.env.local`, ambos ignorados por git.
 
@@ -40,10 +42,11 @@ gh repo create cofre-frontera --public --source=. --remote=origin --push
 ## 5. Discord Developer Portal
 
 1. <https://discord.com/developers/applications> → **New Application** (nombre: *Cofre Frontera*).
-2. **General Information:** copiar `APPLICATION_ID` y `PUBLIC_KEY`.
-3. **Bot → Add Bot → Reset Token:** copiar `BOT_TOKEN` a `secrets.txt`.
-4. **(Opcional, Fase 4)** Bot → **Privileged Gateway Intents** solo si se necesitan; para Slash Commands no son obligatorios.
-5. La *Interactions Endpoint URL* se configurará al finalizar la Fase 4 con la URL de API Gateway.
+2. Nombre de la aplicación: **Udonge in currencies saves**.
+3. **General Information:** copiar `APPLICATION_ID` y `PUBLIC_KEY`.
+4. **Bot → Add Bot → Reset Token:** copiar `BOT_TOKEN` a `secrets.txt`.
+5. **(Opcional, Fase 4)** Bot → **Privileged Gateway Intents** solo si se necesitan; para Slash Commands no son obligatorios.
+6. La *Interactions Endpoint URL* se configurará al finalizar la Fase 4 con la URL de API Gateway.
 
 ## 6. Cloudflare Pages
 
