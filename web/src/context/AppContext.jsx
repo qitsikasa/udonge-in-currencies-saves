@@ -74,14 +74,14 @@ export function AppProvider({ children }) {
     return user.nombre
   }
 
-  const login = async (email, password) => {
-    const r = await iniciarSesion(email, password)
+  const login = async (email, password, captchaToken) => {
+    const r = await iniciarSesion(email, password, captchaToken)
     if (r.ok) await recargarUsuarios()
     return r
   }
 
-  const register = async (email, password, nombre) => {
-    const r = await registrarCuenta(email, password, nombre)
+  const register = async (email, password, nombre, captchaToken) => {
+    const r = await registrarCuenta(email, password, nombre, captchaToken)
     if (r.ok) await recargarUsuarios()
     return r
   }

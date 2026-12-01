@@ -5,14 +5,20 @@ export async function sesionActual() {
   return data?.session || null
 }
 
-export async function iniciarSesion(email, password) {
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+export async function iniciarSesion(email, password, captchaToken) {
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email, password,
+    options: captchaToken ? { captchaToken } : undefined,
+  })
   if (error) return { ok: false, error }
   return { ok: true, session: data.session, user: data.user }
 }
 
-export async function registrarCuenta(email, password, nombre) {
-  const { data, error } = await supabase.auth.signUp({ email, password })
+export async function registrarCuenta(email, password, nombre, captchaToken) {
+  const { data, error } = await supabase.auth.signUp({
+    email, password,
+    options: captchaToken ? { captchaToken } : undefined,
+  })
   if (error) return { ok: false, error }
   if (data.user) {
     const { error: errInsert } = await supabase.from('usuarios').insert({
