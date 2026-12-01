@@ -49,6 +49,7 @@ req = urllib.request.Request(
 )
 req.add_header("Authorization", f"Bot {BOT_TOKEN}")
 req.add_header("Content-Type", "application/json")
+req.add_header("User-Agent", "UdongeBot/1.0 (https://github.com/qitsikasa/udonge-in-currencies-saves)")
 
 with urllib.request.urlopen(req) as res:
     print(res.status, res.read().decode())
