@@ -28,8 +28,8 @@ La interfaz se renovó completa bajo la dirección **"archivador de bolsillos"**
 | **0 — Preparación del entorno** | ✅ Repo, Supabase, Discord y Cloudflare listos · AWS pendiente | Este repo + `docs/FASE_0_CHECKLIST.md` |
 | 1 — Núcleo de BD | ✅ Desplegado y verificado en **Proyecto-tetobot** (Supabase) | `database/*.sql` |
 | 2 — Frontend + UX | ✅ Desplegado y verificado en la URL pública | `web/` |
-| 3 — QA y entregables académicos | ⬜ Pendiente | `docs/informe-final.pdf` |
-| 4 — Lambdas y Bot de Discord | ⬜ Pendiente | `aws-lambdas/` |
+| 3 — QA y entregables académicos | ✅ Informe, E-R, capturas y SQL actualizados | `docs/informe-final.pdf` |
+| 4 — Lambdas y Bot de Discord | ✅ Desplegado (Lambda + API Gateway + EventBridge) | `aws-lambdas/` |
 | 5 — Cierre colaborativo | ⬜ Pendiente | Contributors en GitHub |
 
 El detalle de lo que falta en la Fase 0 está en [`docs/FASE_0_CHECKLIST.md`](docs/FASE_0_CHECKLIST.md) y el contexto completo de la rúbrica en [`docs/CONTEXTO_Y_RUBRICA.md`](docs/CONTEXTO_Y_RUBRICA.md). El contexto de producto (usuarios, principios, accesibilidad WCAG AA y decisiones abiertas) está en [`PRODUCT.md`](PRODUCT.md). Los riesgos conocidos, las mitigaciones y las features a producir están en [`docs/SEGURIDAD_Y_FEATURES.md`](docs/SEGURIDAD_Y_FEATURES.md).

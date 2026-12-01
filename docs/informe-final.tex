@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{caption}
+
+\geometry{margin=2.4cm}
+\hypersetup{colorlinks=true, linkcolor=blue!50!black, urlcolor=blue!50!black}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Udonge in currencies saves}
+\rhead{Informe final -- AS Proyecto Examen}
+\cfoot{\thepage}
+
+\definecolor{azul}{HTML}{5BCEFA}
+\definecolor{rosa}{HTML}{F5A9B8}
+\definecolor{tinta}{HTML}{243447}
+
+\title{\textbf{Informe Final --- Udonge in currencies saves}\\[4pt]
+\large Centro de Ahorros Personales, Compartidos y Eventos}
+\author{Autora principal \textperiodcentered{} AS --- Proyecto Examen}
+\date{Diciembre 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\section{Resumen del sistema}
+
+\textit{Udonge in currencies saves} es un gestor de ahorros para pareja o grupo pequeño. Diferencia cofres personales, cofres compartidos y metas/eventos, con transacciones atómicas sobre la tabla financiera \texttt{movimientos\_dinero} y exactamente tres vistas de reportes con \texttt{JOIN}. 
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Frontend:} Vite + React + Tailwind CSS, desplegado en Cloudflare Pages: \url{https://udonge-in-currencies-saves.pages.dev}.
+  \item \textbf{Base de datos:} PostgreSQL en Supabase (proyecto \texttt{Proyecto-tetobot}, ref. \texttt{hyeziwpioopnvtfeuqcj}).
+  \item \textbf{Seguridad:} Supabase Auth con Cloudflare Turnstile (CAPTCHA), RLS por usuario/grupo, RPC con validación de propiedad y \texttt{FOR UPDATE}.
+  \item \textbf{Microservicios (Fase 4):} Bot de Discord en AWS Lambda + API Gateway HTTP API; notificador diario con EventBridge. Comandos: \texttt{/saldos}, \texttt{/aportar}, \texttt{/retirar}, \texttt{/eventos}.
+\end{itemize}
+
+\section{Diagrama Entidad-Relación}
+
+El esquema contiene 8 tablas normalizadas con PK, FK y restricciones de integridad. La tabla financiera principal es \texttt{movimientos\_dinero}; \texttt{cuentas\_ahorro} distingue cofres \texttt{PERSONAL} y \texttt{COMPARTIDA} mediante constraints.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{diagrama_er.png}
+  \caption{Diagrama E-R del sistema (8 tablas normalizadas).}
+\end{figure}
+
+\section{Capturas de vistas de registro}
+
+Cada una de las 8 tablas cuenta con su interfaz gráfica conectada a Supabase. Todas se administran desde el menú \textit{Administrar catálogos} del encabezado unificado.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{capturas/registro-usuarios.png}
+  \caption{Registro: \texttt{usuarios}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{capturas/registro-grupos_ahorro.png}
+  \caption{Registro: \texttt{grupos\_ahorro}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{capturas/registro-miembros_grupo.png}
+  \caption{Registro: \texttt{miembros\_grupo}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{capturas/registro-cuentas_ahorro.png}
+  \caption{Registro: \texttt{cuentas\_ahorro} (PERSONAL / COMPARTIDA).}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{capturas/registro-categorias_financieras.png}
+  \caption{Registro: \texttt{categorias\_financieras}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{capturas/registro-eventos_y_metas.png}
+  \caption{Registro: \texttt{eventos\_y\_metas}.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{capturas/registro-movimientos_dinero.png}
+  \caption{Registro: \texttt{movimientos\_dinero} (tabla financiera principal).}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{capturas/registro-recordatorios_y_notas.png}
+  \caption{Registro: \texttt{recordatorios\_y\_notas}.}
+\end{figure}
+
+\section{Prueba de transacción financiera (COMMIT y ROLLBACK)}
+
+La RPC \texttt{registrar\_movimiento\_ahorro} ejecuta la operación dentro de una función PostgreSQL atómica: bloquea la fila de la cuenta con \texttt{SELECT ... FOR UPDATE}, valida el monto, actualiza el saldo y registra el movimiento. Ante saldo insuficiente o error, PostgreSQL revierte toda la transacción (ROLLBACK) y el cofre queda intacto.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{capturas/transaccion-commit.png}
+  \caption{COMMIT: aporte registrado correctamente; el saldo se actualiza y la interfaz muestra confirmación.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{capturas/transaccion-rollback.png}
+  \caption{ROLLBACK: retiro de monto mayor al saldo rechazado por saldo insuficiente; el cofre queda intacto.}
+\end{figure}
+
+\section{Vistas de reportes (3 vistas SQL con JOIN)}
+
+Se implementan exactamente tres vistas con \texttt{JOIN} y agrupaciones. La pantalla de reportes incluye gráficas dinámicas (Recharts) además de la tabla de datos, y etiqueta explícitamente el doble conteo del cofre compartido en el consolidado.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{capturas/reporte-saldos.png}
+  \caption{Reporte 1 --- \texttt{vw\_reporte\_consolidado\_saldos}: saldos consolidados por persona (JOIN + agrupación).}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{capturas/reporte-eventos.png}
+  \caption{Reporte 2 --- \texttt{vw\_reporte\_progreso\_eventos}: progreso de eventos y metas (JOIN + agrupación).}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{capturas/reporte-categorias.png}
+  \caption{Reporte 3 --- \texttt{vw\_reporte\_actividad\_categorias}: actividad por categoría (JOIN + agrupación).}
+\end{figure}
+
+\section{Entregables}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}p{4.2cm}p{10.5cm}@{}}
+\toprule
+\textbf{Entregable} & \textbf{Ubicación / detalle} \\
+\midrule
+Vínculo (URL pública) & \url{https://udonge-in-currencies-saves.pages.dev} (Cloudflare Pages; SPA con \texttt{\_redirects}). \\
+Archivo SQL & \texttt{database/ENTREGA\_FINAL\_EXAMEN.sql} (esquema + transacción + 3 vistas JOIN). \\
+Repositorio & \url{https://github.com/qitsikasa/udonge-in-currencies-saves} (público, rama \texttt{master}). \\
+Base de datos & Supabase, proyecto \texttt{Proyecto-tetobot} (\texttt{hyeziwpioopnvtfeuqcj}). \\
+Bot de Discord & AWS Lambda + API Gateway + EventBridge; comandos \texttt{/saldos}, \texttt{/aportar}, \texttt{/retirar}, \texttt{/eventos}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Notas de auditoría.} El SQL y el frontend fueron auditados: el único doble conteo detectado (suma de totales individuales que incluye el cofre compartido en cada miembro) se etiqueta explícitamente en la pantalla de reportes. El acceso demo con anon key se conserva para la defensa; en producción se endurece con RLS por usuario, Supabase Auth + Cloudflare Turnstile y Cloudflare Access opcional. La tabla preexistente \texttt{public.contador\_remilia} se dejó intacta.
+
+\end{document}
