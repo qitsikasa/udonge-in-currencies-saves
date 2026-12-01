@@ -25,14 +25,14 @@ La interfaz se renovó completa bajo la dirección **"archivador de bolsillos"**
 
 | Fase | Estado | Entregable principal |
 |---|---|---|
-| **0 — Preparación del entorno** | ✅ Repo, Supabase, Discord y Cloudflare listos · AWS pendiente | Este repo + `docs/FASE_0_CHECKLIST.md` |
+| **0 — Preparación del entorno** | ✅ Repo, Supabase, Discord, Cloudflare y AWS listos | Este repo + `docs/FASE_0_CHECKLIST.md` |
 | 1 — Núcleo de BD | ✅ Desplegado y verificado en **Proyecto-tetobot** (Supabase) | `database/*.sql` |
 | 2 — Frontend + UX | ✅ Desplegado y verificado en la URL pública | `web/` |
 | 3 — QA y entregables académicos | ✅ Informe, E-R, capturas y SQL actualizados | `docs/informe-final.pdf` |
 | 4 — Lambdas y Bot de Discord | ✅ Desplegado (Lambda + API Gateway + EventBridge) | `aws-lambdas/` |
 | 5 — Cierre colaborativo | ⬜ Pendiente | Contributors en GitHub |
 
-El detalle de lo que falta en la Fase 0 está en [`docs/FASE_0_CHECKLIST.md`](docs/FASE_0_CHECKLIST.md) y el contexto completo de la rúbrica en [`docs/CONTEXTO_Y_RUBRICA.md`](docs/CONTEXTO_Y_RUBRICA.md). El contexto de producto (usuarios, principios, accesibilidad WCAG AA y decisiones abiertas) está en [`PRODUCT.md`](PRODUCT.md). Los riesgos conocidos, las mitigaciones y las features a producir están en [`docs/SEGURIDAD_Y_FEATURES.md`](docs/SEGURIDAD_Y_FEATURES.md).
+El contexto de la rúbrica está en [`docs/CONTEXTO_Y_RUBRICA.md`](docs/CONTEXTO_Y_RUBRICA.md), el checklist de preparación en [`docs/FASE_0_CHECKLIST.md`](docs/FASE_0_CHECKLIST.md), el producto en [`PRODUCT.md`](PRODUCT.md) y los riesgos/hoja de ruta en [`docs/SEGURIDAD_Y_FEATURES.md`](docs/SEGURIDAD_Y_FEATURES.md).
 
 ## Estructura del repositorio
 
@@ -50,9 +50,10 @@ El detalle de lo que falta en la Fase 0 está en [`docs/FASE_0_CHECKLIST.md`](do
 ## Supabase (Proyecto-tetobot)
 
 - URL: `https://hyeziwpioopnvtfeuqcj.supabase.co` (ref `hyeziwpioopnvtfeuqcj`).
-- Ya aplicadas las migraciones de Fase 1 (esquema, RPC, vistas, seed y endurecimiento RLS).
-- La anon/publishable key y la URL están en `secrets.txt` y `.env.local` (ignorados por git). La `service_role` key se copia manualmente del dashboard para la Fase 4.
-- La tabla preexistente `public.contador_remilia` se dejó intacta: sus 2 policies y su fila se conservaron.
+- Migraciones aplicadas: esquema, RPC transaccional, 3 vistas, seed y endurecimiento de seguridad (`database/schema|transactions|reports|seeds|security`).
+- **Auth:** Supabase Auth + Cloudflare Turnstile (CAPTCHA) en login/registro. RLS por usuario/grupo; anon demo conservado para la defensa.
+- La anon/publishable key y la URL están en `secrets.txt` y `.env.local` (ignorados por git). La `service_role` key solo se usa en Lambdas (variables de entorno).
+- La tabla preexistente `public.contador_remilia` se dejó intacta.
 
 ## Puesta en marcha
 
@@ -77,10 +78,17 @@ El núcleo se construye de principio a fin y se dejan puntos de extensión etiqu
 
 Así el co-autor puede hacer su propio `git push` sin tocar la base ya probada.
 
+## AWS / Discord (Fase 4)
+
+- **Lambdas:** `discord-bot-handler` (interacciones slash) y `notifier-cron` (recordatorios diarios).
+- **Endpoint:** `https://fz6mq71lml.execute-api.us-east-1.amazonaws.com` (API Gateway HTTP API).
+- **Comandos:** `/saldos`, `/aportar`, `/retirar`, `/eventos`. Verificación Ed25519; modo demo con `DEFAULT_USUARIO_ID`.
+- Detalle de despliegue y redeploy en [`docs/FASE_4_AWS.md`](docs/FASE_4_AWS.md).
+
 ## Entregables de la asignatura
 
-1. **Vínculo:** URL pública de Cloudflare Pages.
-2. **Informe final (PDF/Word):** Diagrama E-R → capturas de las 8 vistas de registro y de la transacción (COMMIT/ROLLBACK) → capturas de las 3 vistas de reportes.
-3. **Archivo SQL único:** `database/ENTREGA_FINAL_EXAMEN.sql` (creación + transacción + 3 JOIN).
+1. **Vínculo:** <https://udonge-in-currencies-saves.pages.dev>
+2. **Informe final:** [`docs/informe-final.pdf`](docs/informe-final.pdf) (fuente LaTeX: [`docs/informe-final.tex`](docs/informe-final.tex)). Contiene E-R, 8 registros, COMMIT/ROLLBACK y 3 reportes.
+3. **Archivo SQL único:** [`database/ENTREGA_FINAL_EXAMEN.sql`](database/ENTREGA_FINAL_EXAMEN.sql) (creación + transacción + 3 JOIN).
 
 Ver [`docs/CONTEXTO_Y_RUBRICA.md`](docs/CONTEXTO_Y_RUBRICA.md) para la rúbrica completa de 100 puntos.
