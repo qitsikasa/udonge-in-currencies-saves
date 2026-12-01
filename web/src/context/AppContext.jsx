@@ -9,7 +9,11 @@ export function AppProvider({ children }) {
     const guardado = Number(localStorage.getItem('udonge.usuarioActivo'))
     return Number.isFinite(guardado) && guardado > 0 ? guardado : 1
   })
-  const [theme, setThemeState] = useState(() => localStorage.getItem('udonge.atmosfera') || 'frontera')
+  const [theme, setThemeState] = useState(() => {
+    const guardado = localStorage.getItem('udonge.atmosfera')
+    return guardado === 'minimal' ? 'minimal' : 'light'
+  })
+  const [cuentaActivaId, setCuentaActivaIdState] = useState(() => localStorage.getItem('udonge.cofreActivo') || '')
 
   const recargarUsuarios = useCallback(async () => {
     const { data, error } = await supabase.from('usuarios').select('*').order('id_usuario')
@@ -29,9 +33,14 @@ export function AppProvider({ children }) {
     setThemeState(valor)
   }
 
-  const activeUser = users.find((u) => u.id_usuario === activeUserId) || { id_usuario: activeUserId, nombre: 'Usuario' }
+  const setCuentaActivaId = (id) => {
+    const valor = id === '' || id == null ? '' : String(id)
+    localStorage.setItem('udonge.cofreActivo', valor)
+    setCuentaActivaIdState(valor)
+  }
 
-  // En el seed: id 1 = "Tú" (Udonge), id 2 = "Tu Esposo" (Aether).
+  const activeUser = users.find((u) => u.id_usuario === activeUserId) || { id_usuario: activeUserId, nombre: 'Udonge' }
+
   const etiquetaUsuario = (user) => {
     if (user.id_usuario === 1) return 'Tú'
     if (user.id_usuario === 2) return 'Tu Esposo'
@@ -40,14 +49,8 @@ export function AppProvider({ children }) {
 
   return (
     <AppContext.Provider value={{
-      users,
-      activeUser,
-      activeUserId,
-      setActiveUserId,
-      etiquetaUsuario,
-      recargarUsuarios,
-      theme,
-      setTheme,
+      users, activeUser, activeUserId, setActiveUserId, etiquetaUsuario, recargarUsuarios,
+      theme, setTheme, cuentaActivaId, setCuentaActivaId,
     }}>
       {children}
     </AppContext.Provider>

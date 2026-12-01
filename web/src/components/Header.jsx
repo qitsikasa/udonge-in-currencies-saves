@@ -1,63 +1,71 @@
 import { Link, NavLink } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
 import { CATALOGO } from '../lib/catalog'
+import Icon from './Icon'
 
 const enlaces = [
-  { to: '/', label: '🏠 Inicio (Cofres)', end: true },
-  { to: '/movimientos', label: '💸 Mover Dinero' },
-  { to: '/eventos', label: '🎯 Eventos y Viajes' },
-  { to: '/reportes', label: '📊 Reportes (3)' },
+  { to: '/', label: 'Inicio', end: true },
+  { to: '/movimientos', label: 'Mover dinero' },
+  { to: '/eventos', label: 'Eventos y metas' },
+  { to: '/reportes', label: 'Reportes' },
 ]
 
 const claseNav = ({ isActive }) =>
-  `whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold transition ${
-    isActive ? 'bg-accent text-surface' : 'text-muted hover:bg-muted/10 hover:text-ink'
+  `rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+    isActive ? 'bg-bluesoft text-ink' : 'text-muted hover:bg-paper hover:text-ink'
   }`
 
 export default function Header() {
   const { users, activeUserId, setActiveUserId, etiquetaUsuario, theme, setTheme } = useApp()
 
   return (
-    <header className="sticky top-0 z-20 border-b border-muted/20 bg-panel/95 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6">
-        <Link to="/" className="flex items-center gap-2 text-lg font-extrabold tracking-tight">
-          <span className="text-2xl text-accent">🪙</span>
-          <span>Udonge <span className="text-accent">saves</span></span>
+    <header className="sticky top-0 z-20 border-b border-line bg-card">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-3 px-5 py-3">
+        <Link to="/" className="flex items-center gap-2 text-base font-bold tracking-tight text-ink">
+          <span className="grid h-8 w-8 place-items-center rounded-md bg-bluesoft text-ink">
+            <Icon name="pill" className="h-4 w-4" strokeWidth={2} />
+          </span>
+          Udonge <span className="font-medium text-muted">in currencies saves</span>
         </Link>
 
-        <nav className="order-3 flex w-full gap-1 overflow-x-auto pb-1 md:order-none md:w-auto md:pb-0" aria-label="Navegación principal">
+        <nav className="order-3 flex w-full items-center gap-1 overflow-x-auto md:order-none md:w-auto" aria-label="Navegación principal">
           {enlaces.map((e) => (
             <NavLink key={e.to} to={e.to} end={e.end} className={claseNav}>{e.label}</NavLink>
           ))}
           <details className="relative">
-            <summary className={`cursor-pointer list-none ${claseNav({ isActive: false })}`}>
-              🗂️ Administrar Catálogos ▾
+            <summary className={`cursor-pointer list-none ${claseNav({ isActive: false })}`} aria-label="Administrar catálogos">
+              <Icon name="grid" className="h-4 w-4 sm:hidden" />
+              <span className="hidden sm:inline">Administrar</span>
+              <Icon name="chevron" className="ml-1 hidden h-3.5 w-3.5 sm:inline" />
             </summary>
-            <div className="absolute left-0 top-full z-30 mt-2 grid w-64 grid-cols-1 gap-1 rounded-xl border border-muted/25 bg-panel p-2 shadow-vault">
+            <div className="absolute left-0 top-full z-30 mt-2 w-64 rounded-lg border border-line bg-card p-1.5 shadow-sleeve">
               {CATALOGO.map((t) => (
-                <NavLink key={t.key} to={`/admin/${t.key}`} className="rounded-lg px-3 py-2 text-sm text-muted hover:bg-accent/15 hover:text-ink">
-                  {t.icon} {t.label}
+                <NavLink key={t.key} to={`/admin/${t.key}`}
+                  className="flex items-center gap-2 rounded-md px-2.5 py-2 text-sm text-muted hover:bg-bluesoft hover:text-ink">
+                  <Icon name={t.glyph} className="h-4 w-4" /> {t.label}
                 </NavLink>
               ))}
             </div>
           </details>
         </nav>
 
-        <div className="ml-auto flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-2 rounded-xl border border-muted/25 bg-surface px-3 py-1.5">
-            <span className="text-xs text-muted">Operando como:</span>
-            <select className="bg-transparent text-sm font-semibold text-ink outline-none" value={activeUserId} onChange={(e) => setActiveUserId(e.target.value)} aria-label="Usuario activo">
+        <div className="ml-auto flex items-center gap-2">
+          <label className="flex items-center gap-2 rounded-lg border border-line bg-paper px-2.5 py-1.5 text-xs text-muted">
+            Operando como
+            <select className="bg-transparent text-sm font-semibold text-ink outline-none"
+              value={activeUserId} onChange={(e) => setActiveUserId(e.target.value)} aria-label="Usuario activo">
               {users.length === 0 && <option value={activeUserId}>Cargando…</option>}
               {users.map((u) => (
-                <option key={u.id_usuario} value={u.id_usuario} className="bg-panel text-ink">
+                <option key={u.id_usuario} value={u.id_usuario} className="bg-card text-ink">
                   {etiquetaUsuario(u)} · {u.nombre}
                 </option>
               ))}
             </select>
-          </div>
-          <select className="input w-auto py-2 text-xs" value={theme} onChange={(e) => setTheme(e.target.value)} aria-label="Atmósfera visual">
-            <option value="frontera">✨ Frontera (Teyvat–Gensokyo)</option>
-            <option value="minimal">⬜ Minimalista</option>
+          </label>
+          <select className="input w-auto py-2 text-xs" value={theme}
+            onChange={(e) => setTheme(e.target.value)} aria-label="Atmósfera visual">
+            <option value="light">Azul · rosa</option>
+            <option value="minimal">Minimalista</option>
           </select>
         </div>
       </div>

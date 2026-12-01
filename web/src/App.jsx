@@ -10,7 +10,7 @@ import { useApp } from './context/AppContext'
 export default function App() {
   const { theme } = useApp()
   return (
-    <div className={`min-h-screen bg-surface text-ink theme-${theme}`}>
+    <div className={`min-h-screen bg-paper text-ink theme-${theme}`}>
       <Header />
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <Routes>

@@ -14,7 +14,7 @@ export const CATALOGO = [
   {
     key: 'usuarios',
     label: 'Usuarios',
-    icon: '👤',
+    glyph: 'user',
     description: 'Personas que operan los cofres (pareja/grupo).',
     columns: [id('id_usuario', 'ID'), txt('nombre', 'Nombre', true), txt('alias_discord', 'Alias Discord'), txt('email', 'Email')],
     fields: [txt('nombre', 'Nombre', true), txt('alias_discord', 'Alias Discord'), txt('email', 'Email')],
@@ -22,7 +22,7 @@ export const CATALOGO = [
   {
     key: 'grupos_ahorro',
     label: 'Grupos',
-    icon: '🏯',
+    glyph: 'grid',
     description: 'Grupos de ahorro, p. ej. Santuario Teyvat-Gensokyo.',
     columns: [id('id_grupo', 'ID'), txt('nombre_grupo', 'Grupo', true), area('descripcion', 'Descripción')],
     fields: [txt('nombre_grupo', 'Nombre del grupo', true), area('descripcion', 'Descripción')],
@@ -30,7 +30,7 @@ export const CATALOGO = [
   {
     key: 'miembros_grupo',
     label: 'Miembros',
-    icon: '🤝',
+    glyph: 'users',
     description: 'Quién pertenece a cada grupo y con qué rol.',
     columns: [id('id_miembro', 'ID'), num('id_grupo', 'Grupo', true), num('id_usuario', 'Usuario', true), txt('rol', 'Rol')],
     fields: [num('id_grupo', 'ID del grupo', true), num('id_usuario', 'ID del usuario', true), sel('rol', 'Rol', ['LIDER', 'MIEMBRO', 'ADMIN'])],
@@ -38,7 +38,7 @@ export const CATALOGO = [
   {
     key: 'cuentas_ahorro',
     label: 'Cuentas',
-    icon: '🪙',
+    glyph: 'wallet',
     description: 'Cofres PERSONALES y COMPARTIDOS con su saldo.',
     columns: [id('id_cuenta', 'ID'), txt('nombre_cuenta', 'Cuenta', true), txt('tipo_cuenta', 'Tipo'), num('saldo_actual', 'Saldo', true), txt('estado', 'Estado')],
     fields: [
@@ -54,7 +54,7 @@ export const CATALOGO = [
   {
     key: 'categorias_financieras',
     label: 'Categorías',
-    icon: '🏷️',
+    glyph: 'tag',
     description: 'Clasificación de metas y movimientos.',
     columns: [id('id_categoria', 'ID'), txt('nombre', 'Categoría', true), txt('tipo_alcance', 'Alcance')],
     fields: [txt('nombre', 'Nombre', true), sel('tipo_alcance', 'Alcance', ['PERSONAL', 'GRUPAL', 'AMBOS']), area('descripcion', 'Descripción')],
@@ -62,7 +62,7 @@ export const CATALOGO = [
   {
     key: 'eventos_y_metas',
     label: 'Eventos/Metas',
-    icon: '🎯',
+    glyph: 'target',
     description: 'Viajes y metas con fecha, objetivo y progreso.',
     columns: [id('id_evento', 'ID'), txt('titulo', 'Título', true), date('fecha_evento', 'Fecha'), txt('estado', 'Estado')],
     fields: [
@@ -79,7 +79,7 @@ export const CATALOGO = [
   {
     key: 'movimientos_dinero',
     label: 'Movimientos',
-    icon: '💸',
+    glyph: 'transfer',
     description: 'Tabla financiera principal: APORTES y RETIROS (transacción atómica).',
     columns: [id('id_movimiento', 'ID'), num('id_cuenta', 'Cuenta', true), txt('tipo_movimiento', 'Tipo'), num('monto', 'Monto', true), txt('concepto', 'Concepto')],
     fields: [
@@ -95,7 +95,7 @@ export const CATALOGO = [
   {
     key: 'recordatorios_y_notas',
     label: 'Recordatorios',
-    icon: '📝',
+    glyph: 'note',
     description: 'Notas, cápsulas de recuerdos y recordatorios de metas.',
     columns: [id('id_nota', 'ID'), num('id_evento', 'Evento'), num('id_usuario', 'Usuario', true), txt('mensaje', 'Mensaje')],
     fields: [
@@ -114,7 +114,7 @@ export const VISTAS = [
   {
     key: 'vw_reporte_consolidado_saldos',
     label: 'Saldos consolidados',
-    icon: '🧮',
+    glyph: 'wallet',
     description: 'Saldo personal, compartido y total combinado por persona.',
     columns: [
       { key: 'nombre', label: 'Persona' },
@@ -126,7 +126,7 @@ export const VISTAS = [
   {
     key: 'vw_reporte_progreso_eventos',
     label: 'Progreso de eventos',
-    icon: '📈',
+    glyph: 'chart',
     description: 'Objetivo, acumulado, faltante, porcentaje y ritmo semanal.',
     columns: [
       { key: 'titulo', label: 'Meta' },
@@ -142,7 +142,7 @@ export const VISTAS = [
   {
     key: 'vw_reporte_actividad_categorias',
     label: 'Actividad por categoría',
-    icon: '📊',
+    glyph: 'chart',
     description: 'Aportado, retirado y balance neto por persona y categoría.',
     columns: [
       { key: 'usuario', label: 'Persona' },

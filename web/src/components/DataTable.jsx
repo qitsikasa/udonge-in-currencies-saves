@@ -1,48 +1,51 @@
-import { money } from '../lib/movements'
+import Icon from './Icon'
+
+const dinero = (columna) =>
+  ['saldo', 'monto', 'aportado', 'retirado', 'balance', 'total'].some((p) => columna.includes(p))
 
 function celda(columna, valor) {
   if (valor === null || valor === undefined || valor === '') return <span className="text-muted">—</span>
   if (typeof valor === 'boolean') {
-    return <span className={`badge ${valor ? 'bg-ok/20 text-ok' : 'bg-muted/20 text-muted'}`}>{valor ? 'Sí' : 'No'}</span>
+    return <span className={`badge ${valor ? 'bg-bluesoft text-ink' : 'bg-line/50 text-muted'}`}>{valor ? 'Sí' : 'No'}</span>
   }
-  if (columna === 'tipo_cuenta' || columna === 'tipo_alcance' || columna === 'tipo_movimiento') {
-    const compartida = valor === 'COMPARTIDA' || valor === 'GRUPAL'
-    return <span className={`badge ${compartida ? 'bg-accent/20 text-accent' : 'bg-muted/20 text-ink'}`}>{valor}</span>
+  if (['tipo_cuenta', 'tipo_alcance', 'tipo_movimiento'].includes(columna)) {
+    const compartida = ['COMPARTIDA', 'GRUPAL'].includes(valor)
+    return <span className={`badge ${compartida ? 'bg-pinksoft text-ink' : 'bg-bluesoft text-ink'}`}>{valor}</span>
   }
-  if (columna.includes('saldo') || columna.includes('monto') || columna.includes('aportado') || columna.includes('retirado') || columna.includes('balance') || columna === 'total' || columna === 'total_combinado') {
-    return <span className="font-semibold tabular-nums">{money(valor)}</span>
+  if (dinero(columna)) {
+    return <span className="tabular font-semibold">{new Intl.NumberFormat('es-US', { style: 'currency', currency: 'USD' }).format(Number(valor))}</span>
   }
   return String(valor)
 }
 
-export default function DataTable({ columns, rows, onEdit, onDelete, emptyMessage = 'Aún no hay registros, crea el primero' }) {
+export default function DataTable({ columns, rows, onEdit, onDelete, emptyMessage = 'Aún no hay registros. Crea el primero.' }) {
   if (!rows || rows.length === 0) {
     return (
-      <div className="card text-center text-sm text-muted">
-        <div className="mb-2 text-3xl">🌱</div>
+      <div className="flex items-center gap-3 rounded-lg border border-dashed border-line bg-paper px-5 py-8 text-sm text-muted">
+        <Icon name="note" className="h-5 w-5 shrink-0" />
         {emptyMessage}
       </div>
     )
   }
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-muted/20">
-      <table className="tabla">
+    <div className="overflow-x-auto rounded-lg border border-line bg-card">
+      <table className="w-full border-collapse text-left text-sm">
         <thead>
-          <tr>
-            {columns.map((c) => <th key={c.key || c.name}>{c.label}</th>)}
-            {(onEdit || onDelete) && <th>Acciones</th>}
+          <tr className="bg-paper">
+            {columns.map((c) => <th key={c.key || c.name} className="whitespace-nowrap border-b border-line px-3 py-2.5 text-xs font-semibold text-muted">{c.label}</th>)}
+            {(onEdit || onDelete) && <th className="border-b border-line px-3 py-2.5 text-xs font-semibold text-muted">Acciones</th>}
           </tr>
         </thead>
         <tbody>
           {rows.map((row, i) => (
-            <tr key={`${columns[0]?.key || columns[0]?.name}-${row[columns[0]?.key || columns[0]?.name] ?? i}`}>
-              {columns.map((c) => <td key={c.key || c.name}>{celda(c.key || c.name, row[c.key || c.name])}</td>)}
+            <tr key={`${columns[0]?.key || columns[0]?.name}-${row[columns[0]?.key || columns[0]?.name] ?? i}`} className="hover:bg-paper/70">
+              {columns.map((c) => <td key={c.key || c.name} className="border-b border-line/70 px-3 py-2.5">{celda(c.key || c.name, row[c.key || c.name])}</td>)}
               {(onEdit || onDelete) && (
-                <td>
-                  <div className="flex gap-2">
-                    {onEdit && <button type="button" className="text-xs font-semibold text-accent hover:underline" onClick={() => onEdit(row)}>Editar</button>}
-                    {onDelete && <button type="button" className="text-xs font-semibold text-danger hover:underline" onClick={() => onDelete(row)}>Borrar</button>}
+                <td className="border-b border-line/70 px-3 py-2.5">
+                  <div className="flex gap-3">
+                    {onEdit && <button type="button" className="text-xs font-semibold text-ink underline underline-offset-4" onClick={() => onEdit(row)}>Editar</button>}
+                    {onDelete && <button type="button" className="text-xs font-semibold text-danger underline underline-offset-4" onClick={() => onDelete(row)}>Borrar</button>}
                   </div>
                 </td>
               )}

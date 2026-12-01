@@ -3,36 +3,18 @@ import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useApp } from '../context/AppContext'
 import { money, registrarMovimiento } from '../lib/movements'
+import Icon from '../components/Icon'
+import Sleeve from '../components/Sleeve'
 
 const suma = (lista) => lista.reduce((acc, c) => acc + Number(c.saldo_actual || 0), 0)
 
-function Barra({ porcentaje }) {
-  return <div className="barra"><div style={{ width: `${Math.min(100, Math.max(0, Number(porcentaje) || 0))}%` }} /></div>
-}
-
-function TarjetaCofre({ titulo, icono, descripcion, total, color, insignia }) {
-  return (
-    <div className="card relative overflow-hidden">
-      <div className={`absolute inset-x-0 top-0 h-1 ${color}`} />
-      <div className="flex items-start justify-between">
-        <span className="text-3xl">{icono}</span>
-        <span className="badge bg-muted/15 text-muted">{insignia}</span>
-      </div>
-      <h3 className="mt-4 text-sm font-semibold text-muted">{titulo}</h3>
-      <p className="mt-1 text-3xl font-extrabold tracking-tight text-ink">{money(total)}</p>
-      <p className="mt-2 text-xs text-muted">{descripcion}</p>
-    </div>
-  )
-}
-
 export default function Dashboard() {
-  const { activeUserId, activeUser, etiquetaUsuario } = useApp()
+  const { activeUserId, activeUser, etiquetaUsuario, cuentaActivaId, setCuentaActivaId } = useApp()
   const [cuentas, setCuentas] = useState([])
-  const [usuarios, setUsuarios] = useState([])
   const [miembros, setMiembros] = useState([])
+  const [movimientos, setMovimientos] = useState([])
   const [eventos, setEventos] = useState([])
-  const [consolidado, setConsolidado] = useState(null)
-  const [cuentaId, setCuentaId] = useState('')
+  const [consolidado, setConsolidado] = useState([])
   const [eventoId, setEventoId] = useState('')
   const [monto, setMonto] = useState('')
   const [concepto, setConcepto] = useState('')
@@ -40,41 +22,53 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(false)
 
   const cargar = useCallback(async () => {
-    const [c, u, m, e, v] = await Promise.all([
+    const [c, m, mv, e, v] = await Promise.all([
       supabase.from('cuentas_ahorro').select('*').order('id_cuenta'),
-      supabase.from('usuarios').select('*').order('id_usuario'),
       supabase.from('miembros_grupo').select('*'),
+      supabase.from('movimientos_dinero').select('*').order('fecha_movimiento', { ascending: false }).limit(20),
       supabase.from('vw_reporte_progreso_eventos').select('*').order('fecha_evento'),
       supabase.from('vw_reporte_consolidado_saldos').select('*'),
     ])
     if (!c.error) setCuentas(c.data || [])
-    if (!u.error) setUsuarios(u.data || [])
     if (!m.error) setMiembros(m.data || [])
+    if (!mv.error) setMovimientos(mv.data || [])
     if (!e.error) setEventos(e.data || [])
     if (!v.error) setConsolidado(v.data || [])
   }, [])
 
   useEffect(() => { cargar() }, [cargar])
 
-  const gruposDelUsuario = miembros.filter((m) => m.id_usuario === activeUserId).map((m) => m.id_grupo)
+  const grupos = miembros.filter((m) => m.id_usuario === activeUserId).map((m) => m.id_grupo)
   const personal = cuentas.filter((c) => c.tipo_cuenta === 'PERSONAL' && c.id_usuario === activeUserId)
   const otros = cuentas.filter((c) => c.tipo_cuenta === 'PERSONAL' && c.id_usuario !== activeUserId)
-  const compartidas = cuentas.filter((c) => c.tipo_cuenta === 'COMPARTIDA' && gruposDelUsuario.includes(c.id_grupo))
-  const total = suma(personal) + suma(compartidas)
-  const filaConsolidada = consolidado?.find((r) => r.id_usuario === activeUserId)
+  const compartidas = cuentas.filter((c) => c.tipo_cuenta === 'COMPARTIDA' && grupos.includes(c.id_grupo))
+  const cuentaActiva = cuentas.find((c) => String(c.id_cuenta) === String(cuentaActivaId))
+  const fila = consolidado.find((r) => r.id_usuario === activeUserId)
+  const total = fila?.total_combinado ?? suma(personal) + suma(compartidas)
 
   useEffect(() => {
-    if (!cuentaId && personal.length) setCuentaId(String(personal[0].id_cuenta))
-  }, [cuentas, activeUserId, cuentaId]) // eslint-disable-line react-hooks/exhaustive-deps
+    if (!cuentaActivaId && personal.length) setCuentaActivaId(String(personal[0].id_cuenta))
+  }, [cuentas, activeUserId, cuentaActivaId, setCuentaActivaId]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const objetivoDe = (cuenta) => eventos
+    .filter((e) => e.id_cuenta === cuenta?.id_cuenta)
+    .reduce((a, e) => a + Number(e.monto_objetivo || 0), 0)
+
+  const nivel = (cuenta) => {
+    const objetivo = objetivoDe(cuenta)
+    return objetivo > 0 ? (Number(cuenta.saldo_actual) / objetivo) * 100 : 0
+  }
+
+  const ultimoDe = (cuenta) => movimientos.find((m) => m.id_cuenta === cuenta?.id_cuenta)
 
   const aportar = async () => {
-    if (!cuentaId || !monto || Number(monto) <= 0) {
+    if (!cuentaActivaId || !monto || Number(monto) <= 0) {
       setAviso({ ok: false, texto: 'Elige un cofre y escribe un monto mayor a 0.' })
       return
     }
     setLoading(true)
     const r = await registrarMovimiento({
-      cuentaId, usuarioId: activeUserId, eventoId, tipo: 'APORTE',
+      cuentaId: cuentaActivaId, usuarioId: activeUserId, eventoId, tipo: 'APORTE',
       monto, concepto: concepto.trim() || 'Aporte rápido',
     })
     setAviso({ ok: r.ok, texto: r.message })
@@ -86,88 +80,109 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <p className="text-sm text-muted">Inicio · Cofres</p>
-        <h1 className="mt-1 text-3xl font-extrabold">Hola, {etiquetaUsuario(activeUser)} 👋</h1>
-        <p className="mt-2 text-sm text-muted">Tu dinero está separado por intención: lo tuyo, lo de él y lo nuestro. Sin mezclar, sin culpa.</p>
-      </div>
-
-      <section className="grid gap-4 md:grid-cols-3">
-        <TarjetaCofre titulo="Tu Cofre Personal" icono="🪙" descripcion="Ahorro propio, sin culpa." total={filaConsolidada?.saldo_personal ?? suma(personal)} color="bg-accent" insignia="MÍO" />
-        <TarjetaCofre titulo="Cofre de tu Pareja / Otros" icono="👥" descripcion="Transparencia individual del grupo." total={suma(otros)} color="bg-muted" insignia="OTROS" />
-        <TarjetaCofre titulo="Nuestro Cofre Compartido" icono="🏯" descripcion="Meta de equipo del santuario." total={filaConsolidada?.saldo_compartido ?? suma(compartidas)} color="bg-ok" insignia="NUESTRO" />
-      </section>
-
-      <div className="card flex flex-wrap items-center justify-between gap-3 border-accent/30">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs uppercase tracking-wide text-muted">Total combinado</p>
-          <p className="text-2xl font-extrabold text-accent">{money(filaConsolidada?.total_combinado ?? total)}</p>
+          <h1 className="text-2xl font-bold tracking-tight">Buen día, {etiquetaUsuario(activeUser)}</h1>
+          <p className="mt-2 max-w-2xl text-sm text-muted">
+            Tres cofres con dueño claro: lo tuyo, lo de tu esposo y lo que construyen juntos. Nada se mezcla sin etiqueta.
+          </p>
         </div>
-        <Link to="/movimientos" className="btn-accent">Mover dinero →</Link>
+        <p className="tabular text-sm text-muted">Total combinado <span className="ml-2 text-xl font-bold text-ink">{money(total)}</span></p>
       </div>
 
-      <section className="card">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-bold">⚡ Acción rápida en 5 segundos</h2>
-          <span className="badge bg-accent/15 text-accent">3 toques máximo</span>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2">
-          <div>
-            <label className="label">Cuenta (1 clic)</label>
-            <select className="input" value={cuentaId} onChange={(e) => setCuentaId(e.target.value)}>
+      <section className="rounded-xl border border-blue/50 bg-bluesoft px-5 py-5">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+          <div className="min-w-52 flex-1">
+            <div className="mb-1.5 flex items-baseline justify-between gap-2">
+              <label className="label mb-0" htmlFor="cuenta-cofre">Cofre activo</label>
+              {cuentaActiva && (
+                <span className="tabular text-xs font-semibold text-ink">Saldo {money(cuentaActiva.saldo_actual)}</span>
+              )}
+            </div>
+            <select id="cuenta-cofre" className="input" value={cuentaActivaId} onChange={(e) => setCuentaActivaId(e.target.value)}>
               <option value="">Elige un cofre…</option>
               {cuentas.map((c) => <option key={c.id_cuenta} value={c.id_cuenta}>{c.nombre_cuenta} · {c.tipo_cuenta}</option>)}
             </select>
           </div>
-          <div>
-            <label className="label">Meta (opcional)</label>
-            <select className="input" value={eventoId} onChange={(e) => setEventoId(e.target.value)}>
+          <div className="min-w-52 flex-1">
+            <label className="label" htmlFor="meta-cofre">Meta (opcional)</label>
+            <select id="meta-cofre" className="input" value={eventoId} onChange={(e) => setEventoId(e.target.value)}>
               <option value="">Sin meta específica</option>
               {eventos.map((e) => <option key={e.id_evento} value={e.id_evento}>{e.titulo}</option>)}
             </select>
           </div>
-          <div className="md:col-span-2">
-            <span className="label">Monto rápido</span>
-            <div className="flex flex-wrap items-center gap-2">
-              {[10, 20, 50].map((n) => (
-                <button key={n} type="button" className="btn-ghost" onClick={() => setMonto(String(n))}>+{n}</button>
-              ))}
-              <input className="input max-w-40" type="number" min="0.01" step="0.01" placeholder="Otro monto" value={monto} onChange={(e) => setMonto(e.target.value)} />
-              <button type="button" className="btn-accent" disabled={loading} onClick={aportar}>{loading ? 'Guardando…' : 'Añadir aporte'}</button>
+          <div className="flex flex-wrap items-end gap-2">
+            <div>
+              <span className="label">Monto</span>
+              <div className="flex gap-2">
+                {[10, 20, 50].map((n) => (
+                  <button key={n} type="button" className="chip" onClick={() => setMonto(String(n))}>+{n}</button>
+                ))}
+                <input className="input w-28" type="number" min="0.01" step="0.01" placeholder="Otro" value={monto} onChange={(e) => setMonto(e.target.value)} aria-label="Monto" />
+              </div>
             </div>
-            <input className="input mt-3" type="text" placeholder="Concepto (opcional)" value={concepto} onChange={(e) => setConcepto(e.target.value)} />
+            <button type="button" data-action="aporte" className="btn-primary" disabled={loading} onClick={aportar}>
+              <Icon name="plus" className="h-4 w-4" /> {loading ? 'Guardando…' : 'Añadir ahorro'}
+            </button>
           </div>
         </div>
-        {aviso && <p className={`mt-4 rounded-xl px-4 py-3 text-sm ${aviso.ok ? 'bg-ok/15 text-ok' : 'bg-danger/15 text-danger'}`}>{aviso.texto}</p>}
+        <input className="input mt-3 max-w-md" type="text" placeholder="Concepto (opcional)" value={concepto} onChange={(e) => setConcepto(e.target.value)} aria-label="Concepto" />
+        {aviso && (
+          <p className={`step-in mt-3 flex items-center gap-2 text-sm font-medium ${aviso.ok ? 'text-ok' : 'text-danger'}`} role="status">
+            <Icon name={aviso.ok ? 'check' : 'alert'} className="h-4 w-4" /> {aviso.texto}
+          </p>
+        )}
+      </section>
+
+      <section className="grid gap-5 md:grid-cols-3">
+        {personal[0] && (
+          <Sleeve id="personal" tab="Mío · Personal" tone="blue" icon="wallet"
+            title="Tu cofre personal" amount={money(fila?.saldo_personal ?? suma(personal))} fill={nivel(personal[0])}
+            detail={`Último: ${ultimoDe(personal[0])?.concepto || 'sin movimientos'}`}
+            action={<button type="button" className="btn-quiet whitespace-nowrap px-0 text-xs font-semibold text-ink" onClick={() => setCuentaActivaId(String(personal[0].id_cuenta))}>Usar este <Icon name="arrow" className="h-3.5 w-3.5" /></button>} />
+        )}
+        {otros[0] && (
+          <Sleeve id="pareja" tab="Él · Personal" tone="pink" icon="user"
+            title="Cofre de tu esposo" amount={money(suma(otros))} fill={nivel(otros[0])}
+            detail={`${otros[0].nombre_cuenta} · saldo visible para ambos`}
+            action={<button type="button" className="btn-quiet whitespace-nowrap px-0 text-xs font-semibold text-ink" onClick={() => setCuentaActivaId(String(otros[0].id_cuenta))}>Usar este <Icon name="arrow" className="h-3.5 w-3.5" /></button>} />
+        )}
+        {compartidas[0] && (
+          <Sleeve id="compartido" tab="Nuestro · Compartido" tone="ink" icon="users"
+            title="Cofre del Santuario" amount={money(fila?.saldo_compartido ?? suma(compartidas))} fill={nivel(compartidas[0])}
+            detail={`Último: ${ultimoDe(compartidas[0])?.concepto || 'sin movimientos'}`}
+            action={<button type="button" className="btn-quiet whitespace-nowrap px-0 text-xs font-semibold text-ink" onClick={() => setCuentaActivaId(String(compartidas[0].id_cuenta))}>Usar este <Icon name="arrow" className="h-3.5 w-3.5" /></button>} />
+        )}
       </section>
 
       <section>
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-lg font-bold">🎯 Próximas metas</h2>
-          <Link to="/eventos" className="text-sm font-semibold text-accent hover:underline">Ver todas →</Link>
+          <h2 className="text-lg font-bold">Próximas metas</h2>
+          <Link to="/eventos" className="inline-flex items-center gap-1 text-sm font-semibold text-ink underline underline-offset-4">Ver todas <Icon name="arrow" className="h-4 w-4" /></Link>
         </div>
         {proximos.length === 0 ? (
-          <div className="card text-center text-sm text-muted">🌱 Aún no hay metas, crea la primero.</div>
+          <p className="rounded-lg border border-dashed border-line bg-card px-5 py-8 text-sm text-muted">Aún no hay metas. Crea la primera en Eventos y metas.</p>
         ) : (
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="divide-y divide-line rounded-lg border border-line bg-card">
             {proximos.map((e) => (
-              <div key={e.id_evento} className="card">
-                <span className={`badge ${e.es_fecha_tentativa ? 'bg-muted/20 text-muted' : 'bg-accent/20 text-accent'}`}>
+              <div key={e.id_evento} className="flex flex-wrap items-center gap-4 px-4 py-3">
+                <span className={`badge ${e.es_fecha_tentativa ? 'bg-pinksoft text-ink' : 'bg-bluesoft text-ink'}`}>
                   {e.es_fecha_tentativa ? 'Fecha tentativa' : 'Fecha fija'}
                 </span>
-                <h3 className="mt-3 font-bold">{e.titulo}</h3>
-                <p className="mt-1 text-xs text-muted">{e.fecha_evento} · faltan {money(e.monto_faltante)}</p>
-                <div className="mt-3"><Barra porcentaje={e.porcentaje_avance} /></div>
-                <p className="mt-2 text-xs text-muted">{Number(e.porcentaje_avance).toFixed(0)}% · ritmo {money(e.ahorro_sugerido_semanal)}/semana</p>
+                <span className="min-w-40 font-semibold">{e.titulo}</span>
+                <span className="text-xs text-muted">{e.fecha_evento}</span>
+                <div className="ml-auto flex min-w-0 flex-wrap items-center gap-3 md:min-w-64 md:flex-nowrap md:shrink-0">
+                  <div className="fill-rule w-28 shrink-0"><div className={e.es_fecha_tentativa ? 'bg-pink' : 'bg-blue'} style={{ width: `${Math.min(100, Number(e.porcentaje_avance) || 0)}%` }} /></div>
+                  <span className="tabular text-xs text-muted md:whitespace-nowrap">{Number(e.porcentaje_avance).toFixed(0)}% · faltan {money(e.monto_faltante)}</span>
+                </div>
               </div>
             ))}
           </div>
         )}
       </section>
 
-      {/* EXTENSION_HOOK (Fase 5): widget "Cápsula de Recuerdos" desde
-          recordatorios_y_notas. Añadir aquí una tarjeta aleatoria sin tocar
-          las 3 tarjetas de contabilidad mental ni la acción rápida. */}
+      {/* EXTENSION_HOOK (Fase 5): añadir aquí la cápsula de recuerdos desde
+          recordatorios_y_notas sin tocar las tres fundas ni la banda de acción. */}
     </div>
   )
 }

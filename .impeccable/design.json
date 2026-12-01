@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T02:30:00Z",
+  "title": "Design System: Udonge in currencies saves",
+  "extensions": {
+    "colorMeta": {
+      "trans-blue": { "role": "primary", "displayName": "Trans Blue", "tonalRamp": ["#EAF6FD", "#5BCEFA", "#2E86AB"] },
+      "trans-pink": { "role": "secondary", "displayName": "Trans Pink", "tonalRamp": ["#FDEDF2", "#F5A9B8", "#C97A8D"] },
+      "ink": { "role": "text", "displayName": "Navy Ink", "tonalRamp": ["#5C6E82", "#243447", "#111A24"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "System Display", "purpose": "Saldos y títulos de página." },
+      "body": { "displayName": "System Body", "purpose": "Texto de interfaz y tablas." }
+    },
+    "shadows": [
+      { "name": "sleeve", "value": "0 10px 26px -14px rgb(36 52 71 / 0.28)", "purpose": "Elevación de fundas y paneles." }
+    ],
+    "motion": [
+      { "name": "step-in", "value": "90ms steps(2, end)", "purpose": "Aparición de banners de COMMIT/ROLLBACK." },
+      { "name": "fill-rule", "value": "transition width 100ms", "purpose": "Cambio de nivel de llenado." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Guardar o confirmar una acción.",
+      "html": "<button class=\"ds-btn-primary\">Guardar</button>",
+      "css": ".ds-btn-primary{background:#243447;color:#fff;border:0;border-radius:6px;padding:10px 16px;font:600 14px system-ui;cursor:pointer}.ds-btn-primary:hover{background:#111A24}.ds-btn-primary:focus-visible{outline:2px solid #5BCEFA;outline-offset:2px}"
+    },
+    {
+      "name": "Aportar Button",
+      "kind": "button",
+      "refersTo": "button-blue",
+      "description": "Añadir ahorro; color azul trans como acción positiva.",
+      "html": "<button class=\"ds-btn-blue\">Añadir ahorro</button>",
+      "css": ".ds-btn-blue{background:#5BCEFA;color:#243447;border:0;border-radius:6px;padding:10px 16px;font:600 14px system-ui;cursor:pointer}.ds-btn-blue:hover{filter:brightness(.95)}.ds-btn-blue:focus-visible{outline:2px solid #243447;outline-offset:2px}"
+    },
+    {
+      "name": "Sleeve",
+      "kind": "card",
+      "refersTo": "sleeve",
+      "description": "Funda con lengüeta y regla de llenado.",
+      "html": "<article class=\"ds-sleeve\"><span class=\"ds-tab ds-tab-blue\">MÍO · PERSONAL</span><h3>Tu cofre personal</h3><p class=\"ds-amount\">$225.00</p><div class=\"ds-rule\"><div style=\"width:15%\"></div></div></article>",
+      "css": ".ds-sleeve{position:relative;background:#fff;border:1px solid #DBE6F1;border-radius:14px;padding:28px 20px 20px;box-shadow:0 10px 26px -14px rgb(36 52 71/.28);font-family:system-ui;color:#243447}.ds-tab{position:absolute;top:-13px;left:20px;border:1px solid #5BCEFA;border-bottom:0;border-radius:6px 6px 0 0;background:#EAF6FD;padding:4px 12px;font-size:12px;font-weight:700}.ds-tab-blue{background:#EAF6FD;border-color:#5BCEFA}.ds-tab-pink{background:#FDEDF2;border-color:#F5A9B8}.ds-tab-ink{background:#243447;border-color:#243447;color:#fff}.ds-amount{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;margin:8px 0 16px}.ds-rule{height:6px;border-radius:999px;background:#DBE6F1;overflow:hidden}.ds-rule>div{height:100%;background:#5BCEFA;border-radius:999px}"
+    },
+    {
+      "name": "Quick Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Montos rápidos +10, +20, +50.",
+      "html": "<button class=\"ds-chip\">+10</button>",
+      "css": ".ds-chip{background:#fff;color:#243447;border:1px solid #DBE6F1;border-radius:6px;padding:8px 12px;font:600 14px system-ui;cursor:pointer}.ds-chip:hover{border-color:#5BCEFA;background:#EAF6FD}.ds-chip:focus-visible{outline:2px solid #5BCEFA;outline-offset:2px}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo de texto o número del formulario de movimiento.",
+      "html": "<input class=\"ds-input\" placeholder=\"Concepto\" />",
+      "css": ".ds-input{width:100%;background:#fff;color:#243447;border:1px solid #DBE6F1;border-radius:6px;padding:10px 12px;font:14px system-ui}.ds-input::placeholder{color:rgba(36,52,71,.7)}.ds-input:focus{outline:none;border-color:#5BCEFA;box-shadow:0 0 0 2px rgba(91,206,250,.25)}"
+    },
+    {
+      "name": "Context Badge",
+      "kind": "custom",
+      "description": "Dueño del cofre o tipo de fecha.",
+      "html": "<span class=\"ds-badge ds-badge-pink\">Nuestro · compartido</span>",
+      "css": ".ds-badge{display:inline-flex;border-radius:6px;padding:4px 8px;font:600 12px system-ui;color:#243447}.ds-badge-blue{background:#EAF6FD}.ds-badge-pink{background:#FDEDF2}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El archivador de bolsillos",
+    "overview": "Una interfaz clara para ahorrar en pareja: tres fundas con dueño explícito, una banda de contexto y una regla de llenado por meta. La paleta de la bandera trans clasifica dueño y estado; la tinta marino sostiene la lectura.",
+    "keyCharacteristics": ["Contexto siempre visible", "Lengüeta y regla como movimiento característico", "Paleta trans con trabajo semántico", "Controles web nativos"],
+    "rules": [
+      { "name": "Dueño antes que cifra", "body": "Ningún importe aparece sin decir si es personal, del otro o compartido.", "section": "colors" },
+      { "name": "Una sola regla", "body": "El progreso se expresa con una línea, nunca con anillos ni gráficos.", "section": "colors" }
+    ],
+    "dos": ["Do usar tabular-nums en cifras", "Do mantener el saldo del cofre activo junto al selector"],
+    "donts": ["Don't usar emoji como iconos", "Don't añadir kickers ni gradientes de texto"]
+  }
+}
