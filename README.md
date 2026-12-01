@@ -30,7 +30,7 @@ Desplegado en Cloudflare mediante *Direct Upload* del build de `web/` (Workers c
 | 4 — Lambdas y Bot de Discord | ⬜ Pendiente | `aws-lambdas/` |
 | 5 — Cierre colaborativo | ⬜ Pendiente | Contributors en GitHub |
 
-El detalle de lo que falta en la Fase 0 está en [`docs/FASE_0_CHECKLIST.md`](docs/FASE_0_CHECKLIST.md) y el contexto completo de la rúbrica en [`docs/CONTEXTO_Y_RUBRICA.md`](docs/CONTEXTO_Y_RUBRICA.md).
+El detalle de lo que falta en la Fase 0 está en [`docs/FASE_0_CHECKLIST.md`](docs/FASE_0_CHECKLIST.md) y el contexto completo de la rúbrica en [`docs/CONTEXTO_Y_RUBRICA.md`](docs/CONTEXTO_Y_RUBRICA.md). El contexto de producto (usuarios, principios, accesibilidad WCAG AA y decisiones abiertas) está en [`PRODUCT.md`](PRODUCT.md).
 
 ## Estructura del repositorio
 

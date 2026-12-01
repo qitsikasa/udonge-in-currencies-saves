@@ -23,8 +23,9 @@ venv/
 cdk.out/
 *.pem
 
-# Herramientas de testing
+# Herramientas de testing / diseño (config local no versionable)
 .playwright-mcp/
+.impeccable/config.local.json
 
 # Sistema y editores
 .DS_Store
