@@ -149,6 +149,12 @@ export default function Dashboard() {
         )}
       </section>
 
+      {personal.length === 0 && otros.length === 0 && compartidas.length === 0 && (
+        <div className="rounded-lg border border-dashed border-line bg-card px-5 py-8 text-sm text-muted">
+          Aún no tienes cofres. Crea el primero en <Link to="/admin/cuentas_ahorro" className="font-semibold text-ink underline underline-offset-4">Administrar → Cuentas</Link> y vuelve aquí.
+        </div>
+      )}
+
       <section className="grid gap-5 md:grid-cols-3">
         {personal[0] && (
           <Sleeve id="personal" tab="Mío · Personal" tone="blue" icon="wallet"

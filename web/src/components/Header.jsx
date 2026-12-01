@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
 import { CATALOGO } from '../lib/catalog'
 import Icon from './Icon'
+import AuthModal from './AuthModal'
 
 const enlaces = [
   { to: '/', label: 'Inicio', end: true },
@@ -16,7 +18,8 @@ const claseNav = ({ isActive }) =>
   }`
 
 export default function Header() {
-  const { users, activeUserId, setActiveUserId, etiquetaUsuario, theme, setTheme } = useApp()
+  const { users, activeUserId, setActiveUserId, etiquetaUsuario, theme, setTheme, session, logout, login, register } = useApp()
+  const [authOpen, setAuthOpen] = useState(false)
 
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-card">
@@ -35,18 +38,31 @@ export default function Header() {
         </nav>
 
         <div className="relative ml-auto flex items-center gap-2">
-          <label className="flex items-center gap-2 rounded-lg border border-line bg-paper px-2.5 py-1.5 text-xs text-muted">
-            Operando como
-            <select className="bg-transparent text-sm font-semibold text-ink outline-none"
-              value={activeUserId} onChange={(e) => setActiveUserId(e.target.value)} aria-label="Usuario activo">
-              {users.length === 0 && <option value={activeUserId}>Cargando…</option>}
-              {users.map((u) => (
-                <option key={u.id_usuario} value={u.id_usuario} className="bg-card text-ink">
-                  {etiquetaUsuario(u)} · {u.nombre}
-                </option>
-              ))}
-            </select>
-          </label>
+          {session?.user ? (
+            <div className="flex items-center gap-2 rounded-lg border border-line bg-paper px-2.5 py-1.5 text-xs text-muted">
+              <Icon name="user" className="h-4 w-4" />
+              <span className="max-w-40 truncate text-sm font-semibold text-ink">{session.user.email}</span>
+              <button type="button" className="btn-quiet px-2 py-1 text-xs" onClick={logout}>Salir</button>
+            </div>
+          ) : (
+            <>
+              <label className="flex items-center gap-2 rounded-lg border border-line bg-paper px-2.5 py-1.5 text-xs text-muted">
+                Operando como
+                <select className="bg-transparent text-sm font-semibold text-ink outline-none"
+                  value={activeUserId} onChange={(e) => setActiveUserId(e.target.value)} aria-label="Usuario activo">
+                  {users.length === 0 && <option value={activeUserId}>Cargando…</option>}
+                  {users.map((u) => (
+                    <option key={u.id_usuario} value={u.id_usuario} className="bg-card text-ink">
+                      {etiquetaUsuario(u)} · {u.nombre}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button type="button" className="btn-outline px-3 py-2 text-xs" onClick={() => setAuthOpen(true)}>
+                <Icon name="user" className="h-4 w-4" /> Entrar
+              </button>
+            </>
+          )}
           <select className="input w-auto py-2 text-xs" value={theme}
             onChange={(e) => setTheme(e.target.value)} aria-label="Atmósfera visual">
             <option value="light">Azul · rosa</option>
@@ -69,6 +85,7 @@ export default function Header() {
           </details>
         </div>
       </div>
+      {authOpen && <AuthModal onClose={() => setAuthOpen(false)} onLogin={login} onRegister={register} />}
     </header>
   )
 }

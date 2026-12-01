@@ -1,10 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
+import { cerrarSesion, registrarCuenta, iniciarSesion, sesionActual, suscribirAuth } from '../lib/auth'
 
 const AppContext = createContext(null)
 
 export function AppProvider({ children }) {
   const [users, setUsers] = useState([])
+  const [session, setSession] = useState(null)
+  const [authCargando, setAuthCargando] = useState(true)
   const [activeUserId, setActiveUserIdState] = useState(() => {
     const guardado = Number(localStorage.getItem('udonge.usuarioActivo'))
     return Number.isFinite(guardado) && guardado > 0 ? guardado : 1
@@ -27,9 +30,27 @@ export function AppProvider({ children }) {
     }
   }, [activeUserId])
 
+  // Sincroniza el usuario activo con la sesión autenticada.
+  useEffect(() => {
+    if (!session?.user?.email) return
+    const email = session.user.email
+    const u = users.find((x) => x.email === email)
+    if (u) {
+      setActiveUserIdState(u.id_usuario)
+      localStorage.setItem('udonge.usuarioActivo', String(u.id_usuario))
+    }
+  }, [session, users])
+
   useEffect(() => { recargarUsuarios() }, [recargarUsuarios])
 
+  useEffect(() => {
+    sesionActual().then((s) => { setSession(s); setAuthCargando(false) })
+    const unsub = suscribirAuth((s) => setSession(s))
+    return unsub
+  }, [])
+
   const setActiveUserId = (id) => {
+    if (session) return // en modo autenticado no se cambia manualmente
     const n = Number(id)
     localStorage.setItem('udonge.usuarioActivo', String(n))
     setActiveUserIdState(n)
@@ -54,10 +75,30 @@ export function AppProvider({ children }) {
     return user.nombre
   }
 
+  const login = async (email, password) => {
+    const r = await iniciarSesion(email, password)
+    if (r.ok) await recargarUsuarios()
+    return r
+  }
+
+  const register = async (email, password, nombre) => {
+    const r = await registrarCuenta(email, password, nombre)
+    if (r.ok) await recargarUsuarios()
+    return r
+  }
+
+  const logout = async () => {
+    await cerrarSesion()
+    setSession(null)
+    setActiveUserIdState(1)
+    localStorage.setItem('udonge.usuarioActivo', '1')
+  }
+
   return (
     <AppContext.Provider value={{
       users, activeUser, activeUserId, setActiveUserId, etiquetaUsuario, recargarUsuarios,
       theme, setTheme, cuentaActivaId, setCuentaActivaId,
+      session, authCargando, login, register, logout,
     }}>
       {children}
     </AppContext.Provider>
