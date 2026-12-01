@@ -1,12 +1,14 @@
+import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import Header from './components/Header'
 import Dashboard from './pages/Dashboard'
 import Movimientos from './pages/Movimientos'
 import EventosMetas from './pages/EventosMetas'
-import Reportes from './pages/Reportes'
 import Crud from './pages/Crud'
 import { useApp } from './context/AppContext'
 import { envListo } from './lib/supabase'
+
+const Reportes = lazy(() => import('./pages/Reportes'))
 
 export default function App() {
   const { theme } = useApp()
@@ -23,7 +25,7 @@ export default function App() {
           <Route path="/" element={<Dashboard />} />
           <Route path="/movimientos" element={<Movimientos />} />
           <Route path="/eventos" element={<EventosMetas />} />
-          <Route path="/reportes" element={<Reportes />} />
+          <Route path="/reportes" element={<Suspense fallback={<p className="text-sm text-muted">Cargando reportes…</p>}><Reportes /></Suspense>} />
           <Route path="/admin/:tabla" element={<Crud />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
