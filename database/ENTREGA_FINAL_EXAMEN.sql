@@ -1,10 +1,9 @@
 -- ============================================================================
 -- Udonge in currencies saves
 -- ENTREGA_FINAL_EXAMEN.sql
--- ENTREGABLE 3: consolidado limpio de 01_schema_8_tablas.sql,
--- 02_transaccion_financiera.sql y 03_vistas_reportes.sql.
+-- ENTREGABLE 3: consolidado limpio de schema/01, transactions/02 y reports/03.
 -- Ejecutar en el SQL Editor de Supabase en este orden. Los datos de prueba
--- (04_seed_datos_prueba.sql) se cargan aparte, después de este archivo.
+-- (seeds/04_seed_datos_prueba.sql) se cargan aparte, después de este archivo.
 -- ============================================================================
 
 -- ============================================================================

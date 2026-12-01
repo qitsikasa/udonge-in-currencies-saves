@@ -10,13 +10,37 @@ PostgreSQL 15+ / Supabase. Archivos previstos:
 | `04_seed_datos_prueba.sql` | 2 usuarios, 1 grupo, 3 cuentas, categorías, 2 eventos y movimientos iniciales |
 | `ENTREGA_FINAL_EXAMEN.sql` | Consolidado limpio de 01 + 02 + 03 (entregable 3 de la asignatura) |
 
+## Estructura de carpetas
+
+```text
+database/
+├── README.md
+├── ENTREGA_FINAL_EXAMEN.sql          # consolidado de schema + transacción + vistas
+├── schema/
+│   └── 01_schema_8_tablas.sql
+├── transactions/
+│   └── 02_transaccion_financiera.sql
+├── reports/
+│   └── 03_vistas_reportes.sql
+├── seeds/
+│   └── 04_seed_datos_prueba.sql
+└── security/
+    ├── 05_seguridad_rls.sql
+    └── 06_auth_produccion.sql
+```
+
 ## Orden de ejecución en el SQL Editor de Supabase
 
 ```text
-01_schema_8_tablas.sql → 02_transaccion_financiera.sql → 03_vistas_reportes.sql → 04_seed_datos_prueba.sql
+schema/01_schema_8_tablas.sql
+  → transactions/02_transaccion_financiera.sql
+  → reports/03_vistas_reportes.sql
+  → seeds/04_seed_datos_prueba.sql
+  → security/05_seguridad_rls.sql
+  → security/06_auth_produccion.sql   (solo producción con Supabase Auth)
 ```
 
-`ENTREGA_FINAL_EXAMEN.sql` es el consolidado de los tres primeros (entregable 3 de la asignatura). El seed se carga aparte para no ensuciar el archivo de entrega.
+`ENTREGA_FINAL_EXAMEN.sql` es el consolidado de los tres primeros (entregable 3 de la asignatura). El seed y los scripts de seguridad se cargan aparte para no ensuciar el archivo de entrega.
 
 ## Despliegue remoto (Supabase / Proyecto-tetobot)
 

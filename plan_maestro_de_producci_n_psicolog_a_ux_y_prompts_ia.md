@@ -222,11 +222,12 @@ CONTEXTO DE EQUIPO:
 - La autora principal desarrollará toda la arquitectura completa de principio a fin, pero el código debe incluir comentarios `// EXTENSION_HOOK:` y `# EXTENSION_HOOK:` en lugares modulares (Dashboard, Reportes, Bot de Discord y README) para que su esposo pueda agregar sus propias mejoras al final del proyecto y ambos figuren como co-creadores en GitHub y en sus portafolios.
 
 ESTRUCTURA DE ARCHIVOS OBLIGATORIA:
-- `database/01_schema_8_tablas.sql`
-- `database/02_transaccion_financiera.sql`
-- `database/03_vistas_reportes.sql`
-- `database/04_seed_datos_prueba.sql`
+- `database/schema/01_schema_8_tablas.sql`
+- `database/transactions/02_transaccion_financiera.sql`
+- `database/reports/03_vistas_reportes.sql`
+- `database/seeds/04_seed_datos_prueba.sql`
 - `database/ENTREGA_FINAL_EXAMEN.sql` (consolidado limpio de 01, 02 y 03)
+- `database/security/05_seguridad_rls.sql` y `database/security/06_auth_produccion.sql`
 - `web/` (Vite + React + Tailwind CSS + `@supabase/supabase-js` + `web/public/_headers`)
 - `aws-lambdas/discord-bot-handler/lambda_function.py`, `requirements.txt`, `register_commands.py`
 - `aws-lambdas/notifier-cron/lambda_function.py`

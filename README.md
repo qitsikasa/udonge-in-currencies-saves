@@ -39,7 +39,7 @@ El detalle de lo que falta en la Fase 0 está en [`docs/FASE_0_CHECKLIST.md`](do
 ```text
 .
 ├── docs/                    # Informe final, diagrama E-R, capturas, contexto y checklist
-├── database/                # 01_schema…, 02_transaccion…, 03_vistas…, 04_seed…, ENTREGA_FINAL_EXAMEN.sql
+├── database/                # schema/, transactions/, reports/, seeds/, security/, ENTREGA_FINAL_EXAMEN.sql
 ├── web/                     # Vite + React + Tailwind (public/_headers en Fase 2)
 ├── aws-lambdas/             # discord-bot-handler/ y notifier-cron/
 ├── .env.example             # Plantilla de variables (sin secretos reales)

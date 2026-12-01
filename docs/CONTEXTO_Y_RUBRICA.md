@@ -27,9 +27,9 @@ Defensa presencial obligatoria: registrar datos en cada interfaz y comprobarlos 
 
 | Criterio | Puntos | Dónde se cubre |
 |---|---:|---|
-| Diseño original y estructura SQL (8 tablas + finanzas) | 20 | `database/01_schema_8_tablas.sql` |
-| Lógica de consultas (3 JOIN avanzados) | 20 | `database/03_vistas_reportes.sql` |
-| Transacciones en tabla financiera | 15 | `database/02_transaccion_financiera.sql` + `web/src/pages/Movimientos.jsx` |
+| Diseño original y estructura SQL (8 tablas + finanzas) | 20 | `database/schema/01_schema_8_tablas.sql` |
+| Lógica de consultas (3 JOIN avanzados) | 20 | `database/reports/03_vistas_reportes.sql` |
+| Transacciones en tabla financiera | 15 | `database/transactions/02_transaccion_financiera.sql` + `web/src/pages/Movimientos.jsx` |
 | Interfaces de registro | 15 | `web/src/components/DataTable.jsx` + `ModalForm.jsx` |
 | Interfaces de reportes | 15 | `web/src/pages/Reportes.jsx` |
 | Diseño visual (UI) | 5 | Tailwind + atmósferas Frontera/Minimalista |
