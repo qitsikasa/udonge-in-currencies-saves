@@ -24,7 +24,7 @@ export default function EventosMetas() {
     setCargando(false)
   }, [])
 
-  useEffect(() => { cargar() }, [cargar])
+  useEffect(() => { cargar() }, [cargar, activeUserId])
 
   const cuentaDe = (e) => cuentas.find((c) => c.id_cuenta === e.id_cuenta)
   const etiqueta = (e) => {

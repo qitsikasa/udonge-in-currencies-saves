@@ -30,7 +30,7 @@ export default function Movimientos() {
     if (!m.error) setMovimientos(m.data || [])
   }, [])
 
-  useEffect(() => { cargar() }, [cargar])
+  useEffect(() => { cargar() }, [cargar, activeUserId])
   useEffect(() => {
     if (!cuentaActivaId && cuentas.length) setCuentaActivaId(String(cuentas[0].id_cuenta))
   }, [cuentas, cuentaActivaId, setCuentaActivaId])

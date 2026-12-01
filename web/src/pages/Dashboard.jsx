@@ -39,7 +39,7 @@ export default function Dashboard() {
     if (!v.error) setConsolidado(v.data || [])
   }, [])
 
-  useEffect(() => { cargar() }, [cargar])
+  useEffect(() => { cargar() }, [cargar, activeUserId])
 
   const grupos = miembros.filter((m) => m.id_usuario === activeUserId).map((m) => m.id_grupo)
   const personal = cuentas.filter((c) => c.tipo_cuenta === 'PERSONAL' && c.id_usuario === activeUserId)
@@ -85,7 +85,7 @@ export default function Dashboard() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Buen día, {etiquetaUsuario(activeUser)}</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Buen día, {activeUser.nombre}</h1>
           <p className="mt-2 max-w-2xl text-sm text-muted">
             Tres cofres con dueño claro: lo tuyo, lo de tu esposo y lo que construyen juntos. Nada se mezcla sin etiqueta.
           </p>
