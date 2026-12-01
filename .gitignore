@@ -23,6 +23,9 @@ venv/
 cdk.out/
 *.pem
 
+# Herramientas de testing
+.playwright-mcp/
+
 # Sistema y editores
 .DS_Store
 Thumbs.db
