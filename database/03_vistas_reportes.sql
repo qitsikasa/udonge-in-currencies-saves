@@ -1,5 +1,5 @@
 -- ============================================================================
--- Udonge in currencies saves — Cofre Frontera
+-- Udonge in currencies saves
 -- 03_vistas_reportes.sql
 -- Exactamente 3 vistas de reportes con JOIN / GROUP BY.
 -- Regla anti-inflación: las sumas se agregan en CTEs 1:N antes de hacer JOIN,

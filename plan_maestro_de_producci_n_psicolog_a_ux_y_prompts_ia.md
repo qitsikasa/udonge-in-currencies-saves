@@ -77,7 +77,7 @@ Todo agente que toque la interfaz o el bot debe aplicar estas **5 leyes de exper
 
 ```text
 Actúa como un Arquitecto Senior de Bases de Datos PostgreSQL especializado en Supabase y sistemas financieros.
-Escribe el código SQL completo, limpio y listo para ejecutar en PostgreSQL 15+ para "Cofre Frontera", un Gestor de Ahorros Personales y Compartidos con Eventos y Metas.
+Escribe el código SQL completo, limpio y listo para ejecutar en PostgreSQL 15+ para "Udonge in currencies saves", un Gestor de Ahorros Personales y Compartidos con Eventos y Metas.
 
 REQUISITOS ESTRICTOS:
 1. Crea EXACTAMENTE 8 tablas normalizadas con llaves primarias (SERIAL/IDENTITY), llaves foráneas, restricciones CHECK y valores por defecto:
@@ -216,7 +216,7 @@ Escribe el código completo en Python 3.12 (usando únicamente `PyNaCl` y `urlli
 Pega este prompt en tu editor con agente autónomo para que genere todo el monorepo respetando la arquitectura, la rúbrica, la psicología de usuario y los hooks de extensión:
 
 ```text
-Eres un Equipo de Ingeniería Full-Stack, DBA, Cloud Architect y Product Designer trabajando en modo autónomo. Construye desde cero el proyecto completo "Cofre Frontera: Santuario de Ahorros Personales, Compartidos y Eventos", cumpliendo tanto una rúbrica académica estricta de bases de datos como un diseño psicológico de alto engagement que evite que el usuario se pierda o abandone la app.
+Eres un Equipo de Ingeniería Full-Stack, DBA, Cloud Architect y Product Designer trabajando en modo autónomo. Construye desde cero el proyecto completo "Udonge in currencies saves: Santuario de Ahorros Personales, Compartidos y Eventos", cumpliendo tanto una rúbrica académica estricta de bases de datos como un diseño psicológico de alto engagement que evite que el usuario se pierda o abandone la app.
 
 CONTEXTO DE EQUIPO:
 - La autora principal desarrollará toda la arquitectura completa de principio a fin, pero el código debe incluir comentarios `// EXTENSION_HOOK:` y `# EXTENSION_HOOK:` en lugares modulares (Dashboard, Reportes, Bot de Discord y README) para que su esposo pueda agregar sus propias mejoras al final del proyecto y ambos figuren como co-creadores en GitHub y en sus portafolios.

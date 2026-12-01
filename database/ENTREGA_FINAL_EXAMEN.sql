@@ -1,5 +1,5 @@
 -- ============================================================================
--- Udonge in currencies saves — Cofre Frontera
+-- Udonge in currencies saves
 -- ENTREGA_FINAL_EXAMEN.sql
 -- ENTREGABLE 3: consolidado limpio de 01_schema_8_tablas.sql,
 -- 02_transaccion_financiera.sql y 03_vistas_reportes.sql.
@@ -8,7 +8,7 @@
 -- ============================================================================
 
 -- ============================================================================
--- Udonge in currencies saves — Cofre Frontera
+-- Udonge in currencies saves
 -- 01_schema_8_tablas.sql
 -- PostgreSQL 15+ / Supabase
 -- 8 tablas normalizadas: PK, FK, CHECK, índices y permisos de demostración.
@@ -194,7 +194,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON public.recordatorios_y_notas     TO anon
 
 
 -- ============================================================================
--- Udonge in currencies saves — Cofre Frontera
+-- Udonge in currencies saves
 -- 02_transaccion_financiera.sql
 -- RPC atómica sobre la tabla financiera movimientos_dinero.
 -- PostgreSQL 15+ / Supabase
@@ -372,7 +372,7 @@ GRANT EXECUTE ON FUNCTION public.registrar_movimiento_ahorro(INT, INT, INT, VARC
 
 
 -- ============================================================================
--- Udonge in currencies saves — Cofre Frontera
+-- Udonge in currencies saves
 -- 03_vistas_reportes.sql
 -- Exactamente 3 vistas de reportes con JOIN / GROUP BY.
 -- Regla anti-inflación: las sumas se agregan en CTEs 1:N antes de hacer JOIN,

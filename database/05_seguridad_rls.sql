@@ -1,5 +1,5 @@
 -- ============================================================================
--- Udonge in currencies saves — Cofre Frontera
+-- Udonge in currencies saves
 -- 05_seguridad_rls.sql
 -- Endurecimiento opcional para el despliegue en Supabase. NO forma parte del
 -- entregable .sql de la asignatura (que es 01 + 02 + 03) y NO modifica tablas

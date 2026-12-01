@@ -4,8 +4,8 @@ Resumen del enunciado `AS - Proyecto Examen 1.pdf` y del `plan_maestro…md`, pa
 
 ## Requisitos obligatorios
 
-1. **Originalidad:** caso de uso propio; prohibido reutilizar `equipos_medicos`, `pacientes`, `citas`. Dominio elegido: **centro de ahorros personales, compartidos y eventos** ("Cofre Frontera").
-2. **Nombre del proyecto:** *Udonge in currencies saves*; sistema presentado como *Cofre Frontera*.
+1. **Originalidad:** caso de uso propio; prohibido reutilizar `equipos_medicos`, `pacientes`, `citas`. Dominio elegido: **centro de ahorros personales, compartidos y eventos** ("Udonge in currencies saves").
+2. **Nombre del proyecto y del sistema:** *Udonge in currencies saves*.
 3. **Mínimo 8 tablas** relacionadas con PK, FK y restricciones de integridad.
 4. **Tabla financiera obligatoria:** `movimientos_dinero` (importes, conceptos, fechas y estado de pago).
 5. **Transacciones reales** sobre esa tabla y su tabla operativa vinculada: `BEGIN`/`COMMIT`/`ROLLBACK` vía función RPC en PostgreSQL/Supabase; revertir ante montos inválidos o saldo insuficiente.

@@ -1,5 +1,5 @@
 -- ============================================================================
--- Udonge in currencies saves — Cofre Frontera
+-- Udonge in currencies saves
 -- 02_transaccion_financiera.sql
 -- RPC atómica sobre la tabla financiera movimientos_dinero.
 -- PostgreSQL 15+ / Supabase

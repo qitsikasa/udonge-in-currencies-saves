@@ -23,7 +23,7 @@ export default function App() {
         </Routes>
       </main>
       <footer className="mx-auto max-w-7xl px-4 pb-8 text-center text-xs text-muted">
-        Udonge in currencies saves · Cofre Frontera · Proyecto final AS
+        Udonge in currencies saves · Proyecto final AS
       </footer>
     </div>
   )

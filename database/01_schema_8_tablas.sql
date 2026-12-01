@@ -1,5 +1,5 @@
 -- ============================================================================
--- Udonge in currencies saves — Cofre Frontera
+-- Udonge in currencies saves
 -- 01_schema_8_tablas.sql
 -- PostgreSQL 15+ / Supabase
 -- 8 tablas normalizadas: PK, FK, CHECK, índices y permisos de demostración.

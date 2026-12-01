@@ -22,7 +22,7 @@ Creado con `gh` (cuenta `qitsikasa`), público y con el commit inicial subido:
 
 **<https://github.com/qitsikasa/udonge-in-currencies-saves>**
 
-> Nombre del proyecto: **Udonge in currencies saves** (nombre del sistema/atmósfera: *Cofre Frontera*). Para renombrarlo más tarde: `gh repo rename NUEVO_NOMBRE`.
+> Nombre del proyecto y del sistema: **Udonge in currencies saves**. Para renombrarlo más tarde: `gh repo rename NUEVO_NOMBRE`.
 
 > Recomendación: repositorio **público** para que el vínculo sirva también como portafolio. El contenido sensible vive en `secrets.txt` / `.env.local`, ambos ignorados por git.
 
@@ -46,7 +46,7 @@ Proyecto asignado: **Proyecto-tetobot** (`hyeziwpioopnvtfeuqcj`). Se trabajó po
 
 ## 5. Discord Developer Portal
 
-1. <https://discord.com/developers/applications> → **New Application** (nombre: *Cofre Frontera*).
+1. <https://discord.com/developers/applications> → **New Application** (nombre: *Udonge in currencies saves*).
 2. Nombre de la aplicación: **Udonge in currencies saves**.
 3. **General Information:** copiar `APPLICATION_ID` y `PUBLIC_KEY`.
 4. **Bot → Add Bot → Reset Token:** copiar `BOT_TOKEN` a `secrets.txt`.

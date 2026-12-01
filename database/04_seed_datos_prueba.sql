@@ -1,5 +1,5 @@
 -- ============================================================================
--- Udonge in currencies saves — Cofre Frontera
+-- Udonge in currencies saves
 -- 04_seed_datos_prueba.sql
 -- Datos realistas de demostración: 2 usuarios, 1 grupo, 3 cuentas,
 -- 5 categorías, 2 eventos (uno fecha fija, uno tentativa), movimientos y notas.

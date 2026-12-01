@@ -1,6 +1,6 @@
 # 💰 Udonge in currencies saves — Centro de Ahorros Personales, Compartidos y Eventos
 
-Proyecto final de la asignatura **AS – Proyecto Examen**: sistema relacional original con interfaces gráficas, gestión financiera y transacciones atómicas. El sistema se presenta bajo la atmósfera **Cofre Frontera** (Modo Frontera: Teyvat–Gensokyo), con modo Minimalista como alternativa.
+Proyecto final de la asignatura **AS – Proyecto Examen**: sistema relacional original con interfaces gráficas, gestión financiera y transacciones atómicas. La interfaz ofrece dos atmósferas visuales: **Frontera** (Teyvat–Gensokyo) y **Minimalista**.
 
 ## 🔗 Despliegue público (Entregable 1)
 

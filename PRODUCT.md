@@ -42,7 +42,7 @@ Centro de ahorros con un mecanismo propio: tres cofres diferenciados más un tot
 
 ## Brand Commitments
 
-- Nombre del proyecto: *Udonge in currencies saves*; sistema presentado como *Cofre Frontera*.
+- Nombre del proyecto y del sistema: *Udonge in currencies saves*.
 - Atmósferas: **Modo Frontera** (Teyvat–Gensokyo, cálido/dorado, lenguaje de *Mora y Ofrendas*) y **Modo Minimalista** para demostraciones formales; selector de atmósfera en el header.
 - Indicador persistente `Operando como: [Tú / Tu Esposo]` e insignias Personal/Compartida.
 - Las 5 leyes UX del plan maestro son compromisos de producto: cero desorientación, contabilidad mental sin culpa, regla de los 5 segundos, progreso dotado y recompensa inmediata (embed celebratorio en Discord).
