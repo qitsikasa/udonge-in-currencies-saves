@@ -39,6 +39,7 @@ def _webhook(embed):
     data = json.dumps({"embeds": [embed]}).encode()
     req = urllib.request.Request(WEBHOOK_URL, data=data, method="POST")
     req.add_header("Content-Type", "application/json")
+    req.add_header("User-Agent", "UdongeBot/1.0 (https://github.com/qitsikasa/udonge-in-currencies-saves)")
     with urllib.request.urlopen(req):
         pass
 
