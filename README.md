@@ -8,6 +8,8 @@ Proyecto final de la asignatura **AS – Proyecto Examen**: sistema relacional o
 
 Desplegado en Cloudflare mediante *Direct Upload* del build de `web/` (Workers con assets estáticos, panel unificado Workers & Pages). Se configuró **Not found handling = single-page-application** para que las rutas de React (`/movimientos`, `/eventos`, `/reportes`, `/admin/:tabla`) sirvan `index.html`. El ZIP usado quedó en `web/dist.zip` para reproducir el deploy; `_headers` viaja en el build con `X-Frame-Options`, `nosniff` y `Referrer-Policy`.
 
+La interfaz se renovó completa bajo la dirección **"archivador de bolsillos"**: fondos claros, paleta funcional de la bandera trans (azul = tuyo, rosa = del otro / tentativo, marino = nuestro), tres fundas con lengüeta y regla de llenado, iconos SVG y contexto persistente. El sistema visual está documentado en [`DESIGN.md`](DESIGN.md) y `.impeccable/design.json`. Auditoría Lighthouse SEO: **100/100** (`web/public/robots.txt`).
+
 > Modelo propio: **no** reutiliza el caso de práctica (`equipos_medicos`, `pacientes`, `citas`). El dominio es un centro de ahorros para pareja/grupo con cofres personales, cofres compartidos, eventos/metas y movimientos de dinero.
 
 ## Stack
