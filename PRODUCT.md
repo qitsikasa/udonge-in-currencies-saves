@@ -26,7 +26,7 @@ Centro de ahorros con un mecanismo propio: tres cofres diferenciados más un tot
 - Administración: CRUD reutilizable para las 8 tablas y 3 pantallas de reportes; header unificado que agrupa las vistas por intención.
 - Defensa presencial: registrar datos en cada interfaz, comprobarlos en el Table Editor de Supabase, mostrar los 3 reportes y demostrar en vivo COMMIT y ROLLBACK.
 - Entregables: URL pública de Cloudflare Workers, informe final PDF/Word y archivo `.sql` consolidado, enviados a MS Teams.
-- Despliegue actual: <https://udonge-saves-app.qiqimiuwu.workers.dev> (build estático de `web/`, SPA fallback).
+- Despliegue actual: <https://udonge-in-currencies-saves.pages.dev> (Cloudflare Pages, build estático de `web/` con `_redirects` para SPA).
 
 ## Capabilities and Constraints
 

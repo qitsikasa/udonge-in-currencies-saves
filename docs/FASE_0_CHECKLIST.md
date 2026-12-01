@@ -11,7 +11,7 @@
 | 3 | Repositorio remoto en GitHub (y primer `git push`) | ✅ Hecho: <https://github.com/qitsikasa/udonge-in-currencies-saves> |
 | 4 | Proyecto gratuito en **Supabase** y guardar llaves | ✅ Hecho: Proyecto-tetobot (`hyeziwpioopnvtfeuqcj`) |
 | 5 | Aplicación en **Discord Developer Portal** y guardar credenciales | ✅ Hecho: credenciales en `secrets.txt` |
-| 6 | Acceso verificado a **Cloudflare** y app desplegada | ✅ Hecho: <https://udonge-saves-app.qiqimiuwu.workers.dev> |
+| 6 | Acceso verificado a **Cloudflare** y app desplegada | ✅ Hecho: <https://udonge-in-currencies-saves.pages.dev> (Pages) |
 | 7 | Acceso verificado a **AWS Academy Learner Lab** | ⬜ Pendiente (requiere cuenta) |
 
 ---

@@ -15,10 +15,10 @@ web/
 
 ## Despliegue
 
-URL pública: **<https://udonge-saves-app.qiqimiuwu.workers.dev>**
+URL pública: **<https://udonge-in-currencies-saves.pages.dev>**
 
-- Build: `npm install && npm run build` → `dist/`; el ZIP `dist.zip` es el artefacto subido por *Direct Upload*.
-- En Cloudflare se configuró **Not found handling = single-page-application** (por eso no se usa `_redirects`: Workers lo rechaza como bucle infinito).
+- Build: `npm install && npm run build` → `dist/`; `dist-pages.zip` es el artefacto subido a Cloudflare Pages (incluye `_redirects` para SPA). `dist.zip` es el artefacto del despliegue anterior en Workers.
+- En Pages, `_redirects` con `/* /index.html 200` gestiona las rutas de React. En Workers se usa *Not found handling = single-page-application* en vez de `_redirects`.
 - `_headers` (security headers) y `favicon.svg` se sirven desde `public/`.
 - Variables en local: `web/.env.local` (ignorado por git). En Cloudflare, si se migra a connect-to-Git, configurar `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` en el panel del proyecto.
 

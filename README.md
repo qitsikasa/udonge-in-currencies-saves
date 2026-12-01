@@ -4,9 +4,9 @@ Proyecto final de la asignatura **AS – Proyecto Examen**: sistema relacional o
 
 ## 🔗 Despliegue público (Entregable 1)
 
-**<https://udonge-saves-app.qiqimiuwu.workers.dev>**
+**<https://udonge-in-currencies-saves.pages.dev>**
 
-Desplegado en Cloudflare mediante *Direct Upload* del build de `web/` (Workers con assets estáticos, panel unificado Workers & Pages). Se configuró **Not found handling = single-page-application** para que las rutas de React (`/movimientos`, `/eventos`, `/reportes`, `/admin/:tabla`) sirvan `index.html`. El ZIP usado quedó en `web/dist.zip` para reproducir el deploy; `_headers` viaja en el build con `X-Frame-Options`, `nosniff` y `Referrer-Policy`.
+Desplegado en **Cloudflare Pages** mediante *Direct Upload* del build de `web/` (`web/dist-pages.zip`, que incluye `_redirects` para SPA). El despliegue anterior en Workers sigue disponible como <https://udonge-saves-app.qiqimiuwu.workers.dev>, pero la URL oficial es la de Pages. Se configuró **Not found handling = single-page-application** para que las rutas de React (`/movimientos`, `/eventos`, `/reportes`, `/admin/:tabla`) sirvan `index.html`. El ZIP usado quedó en `web/dist.zip` para reproducir el deploy; `_headers` viaja en el build con `X-Frame-Options`, `nosniff` y `Referrer-Policy`.
 
 La interfaz se renovó completa bajo la dirección **"archivador de bolsillos"**: fondos claros, paleta funcional de la bandera trans (azul = tuyo, rosa = del otro / tentativo, marino = nuestro), tres fundas con lengüeta y regla de llenado, iconos SVG y contexto persistente. El sistema visual está documentado en [`DESIGN.md`](DESIGN.md) y `.impeccable/design.json`. Auditoría Lighthouse SEO: **100/100** (`web/public/robots.txt`).
 
