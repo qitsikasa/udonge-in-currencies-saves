@@ -19,6 +19,7 @@ export default function Dashboard() {
   const [monto, setMonto] = useState('')
   const [concepto, setConcepto] = useState('')
   const [aviso, setAviso] = useState(null)
+  const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
   const cargar = useCallback(async () => {
@@ -29,6 +30,8 @@ export default function Dashboard() {
       supabase.from('vw_reporte_progreso_eventos').select('*').order('fecha_evento'),
       supabase.from('vw_reporte_consolidado_saldos').select('*'),
     ])
+    const fallo = [c, m, mv, e, v].find((r) => r.error)
+    setError(fallo ? 'No se pudieron cargar los datos. Revisa la conexión e inténtalo de nuevo.' : '')
     if (!c.error) setCuentas(c.data || [])
     if (!m.error) setMiembros(m.data || [])
     if (!mv.error) setMovimientos(mv.data || [])
@@ -99,8 +102,11 @@ export default function Dashboard() {
                 <span className="tabular text-xs font-semibold text-ink">Saldo {money(cuentaActiva.saldo_actual)}</span>
               )}
             </div>
-            <select id="cuenta-cofre" className="input" value={cuentaActivaId} onChange={(e) => setCuentaActivaId(e.target.value)}>
+            <select id="cuenta-cofre" className="input" value={cuentaActivaId} onChange={(e) => {
+              setCuentaActivaId(e.target.value); setEventoId(''); setAviso(null)
+            }}>
               <option value="">Elige un cofre…</option>
+              {cuentas.length === 0 && <option value="">Aún no hay cofres creados</option>}
               {cuentas.map((c) => <option key={c.id_cuenta} value={c.id_cuenta}>{c.nombre_cuenta} · {c.tipo_cuenta}</option>)}
             </select>
           </div>
@@ -108,7 +114,9 @@ export default function Dashboard() {
             <label className="label" htmlFor="meta-cofre">Meta (opcional)</label>
             <select id="meta-cofre" className="input" value={eventoId} onChange={(e) => setEventoId(e.target.value)}>
               <option value="">Sin meta específica</option>
-              {eventos.map((e) => <option key={e.id_evento} value={e.id_evento}>{e.titulo}</option>)}
+              {eventos.filter((e) => !cuentaActivaId || e.id_cuenta === Number(cuentaActivaId)).map((e) => (
+                <option key={e.id_evento} value={e.id_evento}>{e.titulo}</option>
+              ))}
             </select>
           </div>
           <div className="flex flex-wrap items-end gap-2">
@@ -127,6 +135,13 @@ export default function Dashboard() {
           </div>
         </div>
         <input className="input mt-3 max-w-md" type="text" placeholder="Concepto (opcional)" value={concepto} onChange={(e) => setConcepto(e.target.value)} aria-label="Concepto" />
+        {cuentaActiva && (
+          <p className="mt-3 text-xs text-muted">
+            Opera <strong className="text-ink">{etiquetaUsuario(activeUser)}</strong> · cofre <strong className="text-ink">{cuentaActiva.tipo_cuenta}</strong>
+            {' '}· {cuentaActiva.tipo_cuenta === 'COMPARTIDA' ? 'del grupo' : cuentaActiva.id_usuario === activeUserId ? 'tuyo' : 'de otro usuario'}
+          </p>
+        )}
+        {error && <p className="mt-3 rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger">{error} <button type="button" className="underline" onClick={cargar}>Reintentar</button></p>}
         {aviso && (
           <p className={`step-in mt-3 flex items-center gap-2 text-sm font-medium ${aviso.ok ? 'text-ok' : 'text-danger'}`} role="status">
             <Icon name={aviso.ok ? 'check' : 'alert'} className="h-4 w-4" /> {aviso.texto}

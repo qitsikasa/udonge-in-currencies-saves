@@ -8,7 +8,7 @@ import DataTable from '../components/DataTable'
 function resumen(vista, rows) {
   if (vista.key === 'vw_reporte_consolidado_saldos') {
     return [
-      ['Total combinado', money(rows.reduce((a, r) => a + Number(r.total_combinado || 0), 0))],
+      ['Suma de totales por persona', money(rows.reduce((a, r) => a + Number(r.total_combinado || 0), 0))],
       ['Personas', rows.length],
     ]
   }
@@ -66,6 +66,10 @@ export default function Reportes() {
         ))}
         <p className="ml-auto font-mono text-xs text-muted">{vista.key}</p>
       </div>
+
+      {indice === 0 && (
+        <p className="text-xs text-muted">Nota: el cofre compartido se muestra en el total de cada miembro; la cifra de arriba suma totales individuales, no saldos únicos de cuenta.</p>
+      )}
 
       <section className="rounded-xl border border-line bg-card p-5 shadow-sleeve">
         <h2 className="text-lg font-bold">{vista.label}</h2>

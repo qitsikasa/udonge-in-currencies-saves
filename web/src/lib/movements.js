@@ -9,6 +9,9 @@ export function humanizarError(error) {
   if (/Cuenta no encontrada|inactiva/i.test(texto)) return 'La cuenta no existe o está inactiva.'
   if (/meta no pertenece/i.test(texto)) return 'Esa meta no pertenece al cofre elegido.'
   if (/concepto es obligatorio/i.test(texto)) return 'Escribe un concepto para el movimiento.'
+  if (/meta indicada no existe/i.test(texto)) return 'La meta elegida ya no existe. Selecciona otra.'
+  if (/usuario no encontrado/i.test(texto)) return 'El usuario activo no existe. Actualiza la página.'
+  if (/tipo de movimiento inválido/i.test(texto)) return 'Tipo de movimiento no válido. Usa Añadir ahorro o Retirar dinero.'
   return texto || 'No se pudo registrar el movimiento.'
 }
 

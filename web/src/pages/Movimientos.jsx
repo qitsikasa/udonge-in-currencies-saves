@@ -14,6 +14,7 @@ export default function Movimientos() {
   const [monto, setMonto] = useState('')
   const [concepto, setConcepto] = useState('')
   const [aviso, setAviso] = useState(null)
+  const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
   const cargar = useCallback(async () => {
@@ -22,6 +23,8 @@ export default function Movimientos() {
       supabase.from('eventos_y_metas').select('id_evento,titulo').order('id_evento'),
       supabase.from('movimientos_dinero').select('*').order('fecha_movimiento', { ascending: false }).limit(8),
     ])
+    const fallo = [c, e, m].find((r) => r.error)
+    setError(fallo ? 'No se pudieron cargar los movimientos. Revisa la conexión e inténtalo de nuevo.' : '')
     if (!c.error) setCuentas(c.data || [])
     if (!e.error) setEventos(e.data || [])
     if (!m.error) setMovimientos(m.data || [])
@@ -110,6 +113,7 @@ export default function Movimientos() {
           </div>
         </div>
 
+        {error && <p className="rounded-lg bg-danger/10 px-4 py-3 text-sm text-danger">{error} <button type="button" className="underline" onClick={cargar}>Reintentar</button></p>}
         {aviso && (
           <p className={`step-in mt-5 flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium ${aviso.ok ? 'bg-bluesoft text-ink' : 'bg-danger/10 text-danger'}`} role="status">
             <Icon name={aviso.ok ? 'check' : 'alert'} className="h-4 w-4 shrink-0" /> {aviso.texto}

@@ -17,8 +17,15 @@ export function AppProvider({ children }) {
 
   const recargarUsuarios = useCallback(async () => {
     const { data, error } = await supabase.from('usuarios').select('*').order('id_usuario')
-    if (!error) setUsers(data || [])
-  }, [])
+    if (!error) {
+      const lista = data || []
+      setUsers(lista)
+      if (lista.length && !lista.some((u) => u.id_usuario === activeUserId)) {
+        setActiveUserIdState(lista[0].id_usuario)
+        localStorage.setItem('udonge.usuarioActivo', String(lista[0].id_usuario))
+      }
+    }
+  }, [activeUserId])
 
   useEffect(() => { recargarUsuarios() }, [recargarUsuarios])
 

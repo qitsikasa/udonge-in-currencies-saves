@@ -1,7 +1,11 @@
 import Icon from './Icon'
 
-const dinero = (columna) =>
-  ['saldo', 'monto', 'aportado', 'retirado', 'balance', 'total'].some((p) => columna.includes(p))
+const COLUMNAS_MONETARIAS = new Set([
+  'saldo_actual', 'monto', 'total_aportado', 'total_retirado', 'balance_neto',
+  'total_combinado', 'saldo_personal', 'saldo_compartido', 'monto_faltante',
+  'monto_objetivo', 'monto_acumulado', 'ahorro_sugerido_semanal', 'total',
+])
+const dinero = (columna) => COLUMNAS_MONETARIAS.has(columna)
 
 function celda(columna, valor) {
   if (valor === null || valor === undefined || valor === '') return <span className="text-muted">—</span>

@@ -32,24 +32,9 @@ export default function Header() {
           {enlaces.map((e) => (
             <NavLink key={e.to} to={e.to} end={e.end} className={claseNav}>{e.label}</NavLink>
           ))}
-          <details className="relative">
-            <summary className={`cursor-pointer list-none ${claseNav({ isActive: false })}`} aria-label="Administrar catálogos">
-              <Icon name="grid" className="h-4 w-4 sm:hidden" />
-              <span className="hidden sm:inline">Administrar</span>
-              <Icon name="chevron" className="ml-1 hidden h-3.5 w-3.5 sm:inline" />
-            </summary>
-            <div className="absolute left-0 top-full z-30 mt-2 w-64 rounded-lg border border-line bg-card p-1.5 shadow-sleeve">
-              {CATALOGO.map((t) => (
-                <NavLink key={t.key} to={`/admin/${t.key}`}
-                  className="flex items-center gap-2 rounded-md px-2.5 py-2 text-sm text-muted hover:bg-bluesoft hover:text-ink">
-                  <Icon name={t.glyph} className="h-4 w-4" /> {t.label}
-                </NavLink>
-              ))}
-            </div>
-          </details>
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="relative ml-auto flex items-center gap-2">
           <label className="flex items-center gap-2 rounded-lg border border-line bg-paper px-2.5 py-1.5 text-xs text-muted">
             Operando como
             <select className="bg-transparent text-sm font-semibold text-ink outline-none"
@@ -67,6 +52,21 @@ export default function Header() {
             <option value="light">Azul · rosa</option>
             <option value="minimal">Minimalista</option>
           </select>
+          <details className="relative">
+            <summary className={`cursor-pointer list-none ${claseNav({ isActive: false })}`} aria-label="Administrar catálogos">
+              <Icon name="grid" className="h-4 w-4 sm:hidden" />
+              <span className="hidden sm:inline">Administrar</span>
+              <Icon name="chevron" className="ml-1 hidden h-3.5 w-3.5 sm:inline" />
+            </summary>
+            <div className="absolute right-0 top-full z-30 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-lg border border-line bg-card p-1.5 shadow-sleeve">
+              {CATALOGO.map((t) => (
+                <NavLink key={t.key} to={`/admin/${t.key}`}
+                  className="flex items-center gap-2 rounded-md px-2.5 py-2 text-sm text-muted hover:bg-bluesoft hover:text-ink">
+                  <Icon name={t.glyph} className="h-4 w-4" /> {t.label}
+                </NavLink>
+              ))}
+            </div>
+          </details>
         </div>
       </div>
     </header>

@@ -33,7 +33,7 @@ export const CATALOGO = [
     glyph: 'users',
     description: 'Quién pertenece a cada grupo y con qué rol.',
     columns: [id('id_miembro', 'ID'), num('id_grupo', 'Grupo', true), num('id_usuario', 'Usuario', true), txt('rol', 'Rol')],
-    fields: [num('id_grupo', 'ID del grupo', true), num('id_usuario', 'ID del usuario', true), sel('rol', 'Rol', ['LIDER', 'MIEMBRO', 'ADMIN'])],
+    fields: [num('id_grupo', 'ID del grupo', true), num('id_usuario', 'ID del usuario', true), { ...sel('rol', 'Rol', ['LIDER', 'MIEMBRO', 'ADMIN']), required: true }],
   },
   {
     key: 'cuentas_ahorro',
@@ -43,12 +43,12 @@ export const CATALOGO = [
     columns: [id('id_cuenta', 'ID'), txt('nombre_cuenta', 'Cuenta', true), txt('tipo_cuenta', 'Tipo'), num('saldo_actual', 'Saldo', true), txt('estado', 'Estado')],
     fields: [
       txt('nombre_cuenta', 'Nombre de la cuenta', true),
-      sel('tipo_cuenta', 'Tipo de cuenta', ['PERSONAL', 'COMPARTIDA']),
+      { ...sel('tipo_cuenta', 'Tipo de cuenta', ['PERSONAL', 'COMPARTIDA']), required: true },
       num('id_usuario', 'ID usuario (solo PERSONAL)'),
       num('id_grupo', 'ID grupo (solo COMPARTIDA)'),
       num('saldo_actual', 'Saldo inicial', false, { default: 0, step: '0.01' }),
       txt('moneda', 'Moneda', false, { default: 'USD' }),
-      sel('estado', 'Estado', ['ACTIVA', 'INACTIVA', 'CERRADA']),
+      { ...sel('estado', 'Estado', ['ACTIVA', 'INACTIVA', 'CERRADA']), required: true },
     ],
   },
   {
@@ -57,7 +57,7 @@ export const CATALOGO = [
     glyph: 'tag',
     description: 'Clasificación de metas y movimientos.',
     columns: [id('id_categoria', 'ID'), txt('nombre', 'Categoría', true), txt('tipo_alcance', 'Alcance')],
-    fields: [txt('nombre', 'Nombre', true), sel('tipo_alcance', 'Alcance', ['PERSONAL', 'GRUPAL', 'AMBOS']), area('descripcion', 'Descripción')],
+    fields: [txt('nombre', 'Nombre', true), { ...sel('tipo_alcance', 'Alcance', ['PERSONAL', 'GRUPAL', 'AMBOS']), required: true }, area('descripcion', 'Descripción')],
   },
   {
     key: 'eventos_y_metas',
@@ -73,7 +73,7 @@ export const CATALOGO = [
       num('monto_objetivo', 'Monto objetivo', true, { step: '0.01' }),
       num('id_cuenta', 'ID cuenta', true),
       num('id_categoria', 'ID categoría', true),
-      sel('estado', 'Estado', ['PENDIENTE', 'COMPLETADO', 'CANCELADO']),
+      { ...sel('estado', 'Estado', ['PENDIENTE', 'COMPLETADO', 'CANCELADO']), required: true },
     ],
   },
   {
@@ -86,10 +86,10 @@ export const CATALOGO = [
       num('id_cuenta', 'ID cuenta', true),
       num('id_usuario', 'ID usuario', true),
       num('id_evento', 'ID evento (opcional)'),
-      sel('tipo_movimiento', 'Tipo', ['APORTE', 'RETIRO']),
+      { ...sel('tipo_movimiento', 'Tipo', ['APORTE', 'RETIRO']), required: true },
       num('monto', 'Monto', true, { step: '0.01' }),
       txt('concepto', 'Concepto', true),
-      sel('estado_pago', 'Estado de pago', ['CONFIRMADO', 'PENDIENTE', 'RECHAZADO']),
+      { ...sel('estado_pago', 'Estado de pago', ['CONFIRMADO', 'PENDIENTE', 'RECHAZADO']), required: true },
     ],
   },
   {

@@ -30,6 +30,17 @@ export default function Crud() {
   if (!config) return <Navigate to="/" replace />
 
   const guardar = async (payload) => {
+    if (config.key === 'cuentas_ahorro') {
+      const t = payload.tipo_cuenta
+      if (t === 'PERSONAL' && (!payload.id_usuario || payload.id_grupo)) {
+        setError('Una cuenta PERSONAL requiere id_usuario y no debe tener id_grupo.')
+        return
+      }
+      if (t === 'COMPARTIDA' && (!payload.id_grupo || payload.id_usuario)) {
+        setError('Una cuenta COMPARTIDA requiere id_grupo y no debe tener id_usuario.')
+        return
+      }
+    }
     let err
     if (editando) ({ error: err } = await supabase.from(config.key).update(payload).eq(idField, editando[idField]))
     else ({ error: err } = await supabase.from(config.key).insert(payload))

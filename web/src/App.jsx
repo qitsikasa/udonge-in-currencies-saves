@@ -6,11 +6,17 @@ import EventosMetas from './pages/EventosMetas'
 import Reportes from './pages/Reportes'
 import Crud from './pages/Crud'
 import { useApp } from './context/AppContext'
+import { envListo } from './lib/supabase'
 
 export default function App() {
   const { theme } = useApp()
   return (
     <div className={`min-h-screen bg-paper text-ink theme-${theme}`}>
+      {!envListo && (
+        <div className="bg-danger/10 px-5 py-3 text-center text-sm text-danger">
+          Falta configurar VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY en web/.env.local
+        </div>
+      )}
       <Header />
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <Routes>
