@@ -87,7 +87,7 @@ export default function Dashboard() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Buen día, {activeUser.nombre}</h1>
           <p className="mt-2 max-w-2xl text-sm text-muted">
-            Tres cofres con dueño claro: lo tuyo, lo de tu esposo y lo que construyen juntos. Nada se mezcla sin etiqueta.
+            Tres cofres con dueño claro: el tuyo, el de la otra persona y el que construyen juntos. Nada se mezcla sin etiqueta.
           </p>
         </div>
         <p className="tabular text-sm text-muted">Total combinado <span className="ml-2 text-xl font-bold text-ink">{money(total)}</span></p>
@@ -164,7 +164,7 @@ export default function Dashboard() {
         )}
         {otros[0] && (
           <Sleeve id="pareja" tab="Él · Personal" tone="pink" icon="user"
-            title="Cofre de tu esposo" amount={money(suma(otros))} fill={nivel(otros[0])}
+            title="Cofre de la otra persona" amount={money(suma(otros))} fill={nivel(otros[0])}
             detail={`${otros[0].nombre_cuenta} · saldo visible para ambos`}
             action={<button type="button" className="btn-quiet whitespace-nowrap px-0 text-xs font-semibold text-ink" onClick={() => setCuentaActivaId(String(otros[0].id_cuenta))}>Usar este <Icon name="arrow" className="h-3.5 w-3.5" /></button>} />
         )}

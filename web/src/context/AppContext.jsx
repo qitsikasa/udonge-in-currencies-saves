@@ -70,8 +70,7 @@ export function AppProvider({ children }) {
   const activeUser = users.find((u) => u.id_usuario === activeUserId) || { id_usuario: activeUserId, nombre: 'Udonge' }
 
   const etiquetaUsuario = (user) => {
-    if (user.id_usuario === 1) return 'Tú'
-    if (user.id_usuario === 2) return 'Tu Esposo'
+    if (user.id_usuario === activeUserId) return 'Tú'
     return user.nombre
   }
 

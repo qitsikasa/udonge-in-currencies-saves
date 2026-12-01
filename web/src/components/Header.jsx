@@ -53,7 +53,7 @@ export default function Header() {
                   {users.length === 0 && <option value={activeUserId}>Cargando…</option>}
                   {users.map((u) => (
                     <option key={u.id_usuario} value={u.id_usuario} className="bg-card text-ink">
-                      {etiquetaUsuario(u)} · {u.nombre}
+                      {u.id_usuario === activeUserId ? `Tú · ${u.nombre}` : u.nombre}
                     </option>
                   ))}
                 </select>
