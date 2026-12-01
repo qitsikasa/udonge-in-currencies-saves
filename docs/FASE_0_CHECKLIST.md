@@ -10,8 +10,8 @@
 | 2 | `git init` + `.gitignore` + `.env.example` + `README.md` | ✅ Hecho |
 | 3 | Repositorio remoto en GitHub (y primer `git push`) | ✅ Hecho: <https://github.com/qitsikasa/udonge-in-currencies-saves> |
 | 4 | Proyecto gratuito en **Supabase** y guardar llaves | ✅ Hecho: Proyecto-tetobot (`hyeziwpioopnvtfeuqcj`) |
-| 5 | Aplicación en **Discord Developer Portal** y guardar credenciales | ⬜ Pendiente (requiere cuenta) |
-| 6 | Acceso verificado a **Cloudflare Pages** | ⬜ Pendiente (requiere cuenta) |
+| 5 | Aplicación en **Discord Developer Portal** y guardar credenciales | ✅ Hecho: credenciales en `secrets.txt` |
+| 6 | Acceso verificado a **Cloudflare** y app desplegada | ✅ Hecho: <https://udonge-saves-app.qiqimiuwu.workers.dev> |
 | 7 | Acceso verificado a **AWS Academy Learner Lab** | ⬜ Pendiente (requiere cuenta) |
 
 ---
@@ -76,8 +76,8 @@ La Fase 0 se considera completa cuando:
 - [x] Existe la estructura de carpetas y el repo local con `.gitignore`.
 - [x] El repo remoto existe y el primer commit está subido.
 - [x] `.env.local` / `secrets.txt` contienen la URL y llaves públicas de Supabase y **no** están versionados (la `service_role` sigue pendiente).
-- [ ] Los 4 accesos (Supabase ✅, Discord ⬜, Cloudflare ⬜, AWS Lab ⬜) están verificados.
+- [ ] Los 4 accesos (Supabase ✅, Discord ✅, Cloudflare ✅, AWS Lab ⬜) están verificados.
 
-> La Fase 0 queda incompleta únicamente en Discord, Cloudflare y AWS Lab. La Fase 1 ya está desplegada y verificada en Supabase.
+> La Fase 0 queda incompleta únicamente en AWS Lab (Fase 4). Las Fases 1 y 2 ya están desplegadas y verificadas.
 
 Después se pasa a la **Fase 1** con el Prompt Agente 1 (DBA) para generar los 4 scripts SQL.

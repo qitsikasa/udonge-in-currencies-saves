@@ -13,6 +13,15 @@ web/
     └── pages/          # Dashboard.jsx, Movimientos.jsx, EventosMetas.jsx, Reportes.jsx
 ```
 
+## Despliegue
+
+URL pública: **<https://udonge-saves-app.qiqimiuwu.workers.dev>**
+
+- Build: `npm install && npm run build` → `dist/`; el ZIP `dist.zip` es el artefacto subido por *Direct Upload*.
+- En Cloudflare se configuró **Not found handling = single-page-application** (por eso no se usa `_redirects`: Workers lo rechaza como bucle infinito).
+- `_headers` (security headers) y `favicon.svg` se sirven desde `public/`.
+- Variables en local: `web/.env.local` (ignorado por git). En Cloudflare, si se migra a connect-to-Git, configurar `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` en el panel del proyecto.
+
 ## Puntos de atención UX
 
 - Header con selector de **Usuario Activo** (`localStorage`) y selector de atmósfera (**Frontera Teyvat–Gensokyo** vs **Minimalista**).

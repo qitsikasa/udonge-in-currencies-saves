@@ -2,6 +2,12 @@
 
 Proyecto final de la asignatura **AS – Proyecto Examen**: sistema relacional original con interfaces gráficas, gestión financiera y transacciones atómicas. El sistema se presenta bajo la atmósfera **Cofre Frontera** (Modo Frontera: Teyvat–Gensokyo), con modo Minimalista como alternativa.
 
+## 🔗 Despliegue público (Entregable 1)
+
+**<https://udonge-saves-app.qiqimiuwu.workers.dev>**
+
+Desplegado en Cloudflare mediante *Direct Upload* del build de `web/` (Workers con assets estáticos, panel unificado Workers & Pages). Se configuró **Not found handling = single-page-application** para que las rutas de React (`/movimientos`, `/eventos`, `/reportes`, `/admin/:tabla`) sirvan `index.html`. El ZIP usado quedó en `web/dist.zip` para reproducir el deploy; `_headers` viaja en el build con `X-Frame-Options`, `nosniff` y `Referrer-Policy`.
+
 > Modelo propio: **no** reutiliza el caso de práctica (`equipos_medicos`, `pacientes`, `citas`). El dominio es un centro de ahorros para pareja/grupo con cofres personales, cofres compartidos, eventos/metas y movimientos de dinero.
 
 ## Stack
@@ -17,9 +23,9 @@ Proyecto final de la asignatura **AS – Proyecto Examen**: sistema relacional o
 
 | Fase | Estado | Entregable principal |
 |---|---|---|
-| **0 — Preparación del entorno** | ✅ Repo y Supabase listos · Discord/Cloudflare/AWS pendientes | Este repo + `docs/FASE_0_CHECKLIST.md` |
+| **0 — Preparación del entorno** | ✅ Repo, Supabase, Discord y Cloudflare listos · AWS pendiente | Este repo + `docs/FASE_0_CHECKLIST.md` |
 | 1 — Núcleo de BD | ✅ Desplegado y verificado en **Proyecto-tetobot** (Supabase) | `database/*.sql` |
-| 2 — Frontend + UX | ⬜ Pendiente | `web/` |
+| 2 — Frontend + UX | ✅ Desplegado y verificado en la URL pública | `web/` |
 | 3 — QA y entregables académicos | ⬜ Pendiente | `docs/informe-final.pdf` |
 | 4 — Lambdas y Bot de Discord | ⬜ Pendiente | `aws-lambdas/` |
 | 5 — Cierre colaborativo | ⬜ Pendiente | Contributors en GitHub |
