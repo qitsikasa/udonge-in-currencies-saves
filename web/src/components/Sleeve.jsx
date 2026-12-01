@@ -12,7 +12,7 @@ export default function Sleeve({ tab, tone = 'blue', title, amount, fill = 0, de
         {icon && <Icon name={icon} className="h-3.5 w-3.5" />}
         {tab}
       </span>
-      <h3 className="text-sm font-semibold text-muted">{title}</h3>
+      <h2 className="text-sm font-semibold text-muted">{title}</h2>
       <p className="tabular mt-2 text-3xl font-bold tracking-tight text-ink">{amount}</p>
       <div className="fill-rule mt-4 w-full" role="img" aria-label={`Nivel de llenado: ${Math.round(pct)}%`}>
         <div className={fillClass} style={{ width: `${pct}%` }} />
